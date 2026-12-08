@@ -1,34 +1,57 @@
 /* =========================================
-   WAVE & WIRE FESTIVAL - SCHEDULE STYLES
-   Combines index.css (Tortuga) + Sónar Timetable UI
+   WAVE & WIRE FESTIVAL - MAIN STYLES
 ========================================= */
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
-
 :root {
     --tortuga-teal: #1bc7d4;
     --tortuga-teal-dark: #009ca6;
     --tortuga-navy: #005580;
     --tortuga-red: #ff3333;
-    --sonar-black: #111111;
     --card-bg: #ffffff;
     --text-dark: #333333;
-    --text-muted: #5a6a72;
-    --row-alt: #f4fbfc;
-    --border-light: #e2e8ec;
-}
-
-* {
-    box-sizing: border-box;
 }
 
 body {
-    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Inter', sans-serif;
     margin: 0;
     padding: 0;
     background-color: #f9f9f9;
     color: var(--text-dark);
-    line-height: 1.6;
+}
+
+/* --- NAVIGATION BAR --- */
+nav {
+    background-color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+nav .logo {
+    color: var(--tortuga-navy);
+    font-size: 1.8em;
+    font-weight: 900;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+nav .menu-links a {
+    color: var(--tortuga-navy);
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: 600;
+    font-size: 0.9em;
+    text-transform: uppercase;
+}
+
+nav .nav-buttons .btn-updates {
+    background-color: var(--tortuga-navy);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: bold;
 }
 
 /* --- TORTUGA-STYLE BANNER HEADER --- */
@@ -59,39 +82,6 @@ header p {
     padding: 6px 18px;
     margin: 14px 0 0 0;
     border-radius: 3px;
-}
-
-/* --- TORTUGA-STYLE NAVIGATION BAR --- */
-nav {
-    background-color: #ffffff;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    padding: 15px 40px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
-
-nav a {
-    color: var(--tortuga-navy);
-    text-decoration: none;
-    font-weight: 700;
-    font-size: 0.9em;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    padding: 10px 22px;
-    border-radius: 25px;
-    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
-}
-
-nav a:hover {
-    background-color: var(--tortuga-teal);
-    color: #ffffff;
-    transform: translateY(-2px);
 }
 
 /* Highlights the active Schedule link automatically */
