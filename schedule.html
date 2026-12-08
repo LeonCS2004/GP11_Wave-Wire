@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event Schedule | Wave &amp; Wire — UMT Maritime Tech &amp; Music Festival</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="CSS/style.css" />
+  <style>
+    .page-banner h1 {
+      font-family: 'Montserrat', 'Arial Black', sans-serif;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .schedule-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .schedule-controls .filter-bar {
+      margin-bottom: 0;
+    }
+
+    .select-input {
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-dark);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .schedule-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .timetable-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .timetable-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .timetable-table th {
+      background: var(--navy-dark);
+      color: #ffffff;
+      padding: 0.95rem 1.1rem;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .timetable-table td {
+      padding: 1rem 1.1rem;
+      border-bottom: 1px solid var(--bg-light);
+      vertical-align: middle;
+      font-size: 0.95rem;
+    }
+
+    .timetable-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .timetable-table tr:hover td {
+      background: #f8fafc;
+    }
+
+    .time-pill {
+      display: inline-block;
+      font-weight: 800;
+      color: var(--navy-dark);
+      white-space: nowrap;
+    }
+
+    .type-badge {
+      display: inline-block;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .type-tech {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .type-music {
+      background: #fce7f3;
+      color: #be185d;
+    }
+
+    .save-btn {
+      background: var(--bg-light);
+      color: var(--navy-dark);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+
+    .save-btn:hover {
+      border-color: var(--navy-dark);
+    }
+
+    .save-btn.saved {
+      background: var(--accent-cyan);
+      color: var(--navy-dark);
+      border-color: var(--accent-cyan);
+    }
+
+    .itinerary-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      position: sticky;
+      top: 85px;
+    }
+
+    .itinerary-box h3 {
+      color: var(--navy-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .itinerary-list {
+      list-style: none;
+      margin: 1rem 0;
+    }
+
+    .itinerary-list li {
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--bg-light);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .remove-item-btn {
+      background: none;
+      border: none;
+      color: #dc2626;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    @media (max-width: 900px) {
+      .schedule-layout {
+        grid-template-columns: 1fr;
+      }
+      .timetable-table th:nth-child(4),
+      .timetable-table td:nth-child(4) {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== HEADER & PILL NAVIGATION ========== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">W&amp;W</span>
+        <span class="logo-text">WAVE &amp; WIRE <small>UMT</small></span>
+      </a>
+
+      <nav class="nav-pill" aria-label="Primary Navigation">
+        <button type="button" class="nav-link" data-href="index.html">Home</button>
+        <button type="button" class="nav-link" data-href="about.html">About</button>
+        <button type="button" class="nav-link" data-href="tech.html">Tech</button>
+        <button type="button" class="nav-link" data-href="music.html">Lineup</button>
+        <button type="button" class="nav-link active" data-href="schedule.html">Schedule</button>
+        <button type="button" class="nav-link" data-href="gallery.html">Gallery</button>
+      </nav>
+
+      <div class="header-actions">
+        <a href="register.html" class="btn-tickets">Tickets</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">&#9776;</button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="tech.html" class="nav-link">Tech Showcase</a>
+      <a href="music.html" class="nav-link">Music Lineup</a>
+      <a href="schedule.html" class="nav-link active">Schedule</a>
+      <a href="gallery.html" class="nav-link">Media Gallery</a>
+      <a href="register.html" class="nav-link">Register &amp; Tickets</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== PAGE BANNER ========== -->
+    <section class="page-banner">
+      <div class="container">
+        <span class="badge">25–26 DECEMBER 2026 &bull; REAL-TIME TIMETABLE</span>
+        <h1>Festival Schedule</h1>
+        <p class="hero-desc">
+          Plan your weekend with our synchronized timeline of daytime maritime tech demonstrations and evening coastal music performances.
+        </p>
+      </div>
+    </section>
+
+    <!-- ========== MODULE 1 & 2: MASTER EVENT TIMETABLE + STAGE & PAVILION FILTER + PERSONAL ITINERARY ========== -->
+    <section class="light-section">
+      <div class="container">
+        <h2 class="section-title">Master Event Timetable</h2>
+        <p class="section-subtitle">Filter by event type or venue zone, and save sessions to build your personal festival itinerary.</p>
+
+        <!-- Filter & Venue Controls -->
+        <div class="schedule-controls">
+          <div class="filter-bar">
+            <button type="button" class="filter-btn active" data-type="all">All Events</button>
+            <button type="button" class="filter-btn" data-type="tech">Tech Showcase</button>
+            <button type="button" class="filter-btn" data-type="music">Music Lineup</button>
+          </div>
+
+          <select id="venueFilter" class="select-input" aria-label="Filter by Stage or Pavilion">
+            <option value="all">All Stages &amp; Pavilions</option>
+            <option value="Maritime Pool">Maritime Pool</option>
+            <option value="Main Hall">Main Hall (FSKM)</option>
+            <option value="Main Stage">Pantai UMT Main Stage</option>
+          </select>
+        </div>
+
+        <div class="schedule-layout">
+          <!-- Master Timetable -->
+          <div class="timetable-card">
+            <table class="timetable-table" id="timetableTable">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Event Type</th>
+                  <th>Description</th>
+                  <th>Location</th>
+                  <th>Itinerary</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-id="ev-1" data-type="tech" data-venue="Maritime Pool">
+                  <td><span class="time-pill">10:00 AM</span></td>
+                  <td><span class="type-badge type-tech">Tech Showcase</span></td>
+                  <td>
+                    <strong>Autonomous Underwater Vehicle Demo</strong>
+                    <div class="muted" style="font-size:0.82rem;">Live ROV buoyancy &amp; sonar navigation trial</div>
+                  </td>
+                  <td>Maritime Pool</td>
+                  <td><button type="button" class="save-btn" data-title="10:00 AM — Autonomous Underwater Vehicle Demo">+ Save</button></td>
+                </tr>
+
+                <tr data-id="ev-2" data-type="tech" data-venue="Main Hall">
+                  <td><span class="time-pill">02:00 PM</span></td>
+                  <td><span class="type-badge type-tech">Tech Showcase</span></td>
+                  <td>
+                    <strong>Maritime Data Systems Presentation</strong>
+                    <div class="muted" style="font-size:0.82rem;">FSKM real-time ocean telemetry &amp; coral reef sensor analytics</div>
+                  </td>
+                  <td>Main Hall</td>
+                  <td><button type="button" class="save-btn" data-title="02:00 PM — Maritime Data Systems Presentation">+ Save</button></td>
+                </tr>
+
+                <tr data-id="ev-3" data-type="music" data-venue="Main Stage">
+                  <td><span class="time-pill">06:30 PM</span></td>
+                  <td><span class="type-badge type-music">Music</span></td>
+                  <td>
+                    <strong>Opening Acoustic Set</strong>
+                    <div class="muted" style="font-size:0.82rem;">Sunset coastal indie &amp; UMT student acoustic showcase</div>
+                  </td>
+                  <td>Main Stage</td>
+                  <td><button type="button" class="save-btn" data-title="06:30 PM — Opening Acoustic Set">+ Save</button></td>
+                </tr>
+
+                <tr data-id="ev-4" data-type="music" data-venue="Main Stage">
+                  <td><span class="time-pill">08:00 PM</span></td>
+                  <td><span class="type-badge type-music">Music</span></td>
+                  <td>
+                    <strong>Headline DJ Set</strong>
+                    <div class="muted" style="font-size:0.82rem;">Terengganu gamelan-synth fusion &amp; electronic night finale</div>
+                  </td>
+                  <td>Main Stage</td>
+                  <td><button type="button" class="save-btn" data-title="08:00 PM — Headline DJ Set">+ Save</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Personal Itinerary Builder -->
+          <aside class="itinerary-box">
+            <h3>My Personal Itinerary</h3>
+            <p class="muted">Save tech demos and music sets so you don't miss a session on event day.</p>
+            <ul class="itinerary-list" id="itineraryList">
+              <li class="muted" id="emptyItineraryMsg">No sessions saved yet. Click "+ Save" on any event.</li>
+            </ul>
+            <button type="button" class="btn-outline-dark" id="clearItineraryBtn" style="width:100%;">Clear Itinerary</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MODULE 3: LIVE TECH DEMO SLOTS ========== -->
+    <section class="navy-section">
+      <div class="container">
+        <h2 class="section-title light">Live Tech Demo Slots</h2>
+        <p class="section-subtitle light">Hands-on daytime engineering sessions hosted by FSKM Maritime Informatics students.</p>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-media media-tech">
+              <span>10:00 AM &bull; MARITIME POOL</span>
+            </div>
+            <div class="card-body">
+              <h3>AUV &amp; ROV Basin Trials</h3>
+              <p>Observe autonomous surface and underwater vehicles navigating obstacle courses and streaming live depth telemetry.</p>
+              <a href="tech.html" class="link-btn" style="text-decoration:none;">View Tech Specs &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media media-pass">
+              <span>02:00 PM &bull; MAIN HALL</span>
+            </div>
+            <div class="card-body">
+              <h3>Maritime Data Systems</h3>
+              <p>Interactive walkthrough of smart buoy IoT dashboards, coastal weather forecasting, and marine conservation software.</p>
+              <a href="tech.html" class="link-btn" style="text-decoration:none;">Explore Projects &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media media-music">
+              <span>06:30 PM &ndash; 10:30 PM &bull; MAIN STAGE</span>
+            </div>
+            <div class="card-body">
+              <h3>Evening Wave Performances</h3>
+              <p>Transition from afternoon tech showcases to live beachfront music sets at Pantai UMT Main Stage.</p>
+              <a href="music.html" class="link-btn" style="text-decoration:none;">See Full Lineup &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>Contact Us</h3>
+        <p class="muted" style="margin-top:0.4rem;">
+          Faculty of Computer Science and Mathematics (FSKM), Universiti Malaysia Terengganu, 21030 Kuala Nerus, Terengganu.
+        </p>
+        <p class="muted" style="margin-top:0.4rem;">
+          <strong>Email:</strong> waveandwire@umt.edu.my &bull; <strong>Phone:</strong> +609-668 4100
+        </p>
+      </div>
+
+      <div>
+        <h3>Festival Updates Newsletter</h3>
+        <p class="muted" style="margin-top:0.4rem;">Subscribe for lineup drops, tech demo times, and campus shuttle alerts.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" id="newsletterEmail" placeholder="Enter your email address" required />
+          <button type="submit" class="btn-primary">Subscribe</button>
+        </form>
+        <p id="newsletterMsg" class="muted" style="margin-top:0.4rem;"></p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      &copy; 2026 Wave &amp; Wire: UMT Maritime Tech &amp; Music Festival. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script>
+    // Navigation for data-href pill buttons
+    document.querySelectorAll('[data-href]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        window.location.href = btn.dataset.href;
+      });
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    if (mobileMenuBtn && mobileNav) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileNav.classList.toggle('open');
+      });
+    }
+
+    // Event Type & Stage/Pavilion Filtering
+    let activeType = 'all';
+    let activeVenue = 'all';
+    const typeBtns = document.querySelectorAll('.filter-btn');
+    const venueFilter = document.getElementById('venueFilter');
+    const tableRows = document.querySelectorAll('#timetableTable tbody tr');
+
+    function filterSchedule() {
+      tableRows.forEach((row) => {
+        const matchesType = activeType === 'all' || row.dataset.type === activeType;
+        const matchesVenue = activeVenue === 'all' || row.dataset.venue === activeVenue;
+        row.style.display = (matchesType && matchesVenue) ? '' : 'none';
+      });
+    }
+
+    typeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        typeBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeType = btn.dataset.type;
+        filterSchedule();
+      });
+    });
+
+    venueFilter.addEventListener('change', (e) => {
+      activeVenue = e.target.value;
+      filterSchedule();
+    });
+
+    // Personal Itinerary Builder
+    const savedEvents = new Map();
+    const itineraryList = document.getElementById('itineraryList');
+    const saveBtns = document.querySelectorAll('.save-btn');
+
+    function renderItinerary() {
+      itineraryList.innerHTML = '';
+      if (savedEvents.size === 0) {
+        itineraryList.innerHTML = '<li class="muted">No sessions saved yet. Click "+ Save" on any event.</li>';
+        return;
+      }
+
+      savedEvents.forEach((title, id) => {
+        const li = document.createElement('li');
+        li.innerHTML = `<span>${title}</span><button type="button" class="remove-item-btn" aria-label="Remove">&times;</button>`;
+        li.querySelector('.remove-item-btn').addEventListener('click', () => {
+          savedEvents.delete(id);
+          const btn = document.querySelector(`tr[data-id="${id}"] .save-btn`);
+          if (btn) {
+            btn.classList.remove('saved');
+            btn.textContent = '+ Save';
+          }
+          renderItinerary();
+        });
+        itineraryList.appendChild(li);
+      });
+    }
+
+    saveBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const row = btn.closest('tr');
+        const id = row.dataset.id;
+        const title = btn.dataset.title;
+
+        if (savedEvents.has(id)) {
+          savedEvents.delete(id);
+          btn.classList.remove('saved');
+          btn.textContent = '+ Save';
+        } else {
+          savedEvents.set(id, title);
+          btn.classList.add('saved');
+          btn.textContent = '✓ Saved';
+        }
+        renderItinerary();
+      });
+    });
+
+    document.getElementById('clearItineraryBtn').addEventListener('click', () => {
+      savedEvents.clear();
+      saveBtns.forEach((btn) => {
+        btn.classList.remove('saved');
+        btn.textContent = '+ Save';
+      });
+      renderItinerary();
+    });
+
+    // Newsletter Form
+    document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('newsletterEmail').value;
+      document.getElementById('newsletterMsg').textContent = `Subscribed ${email} for Wave & Wire updates!`;
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

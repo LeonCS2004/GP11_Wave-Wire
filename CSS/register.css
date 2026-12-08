@@ -1,0 +1,60 @@
+:root {
+    --tortuga-teal: #1bc7d4;
+    --tortuga-teal-dark: #009ca6;
+    --tortuga-navy: #005580;
+    --tortuga-red: #ff3333;
+    --card-bg: #ffffff;
+    --text-dark: #333333;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f9f9f9;
+    color: var(--text-dark);
+}
+.ticket-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    max-width: 900px;
+    margin: 40px auto;
+}
+
+.ticket-card {
+    background: white;
+    border: 1px solid #e0e0e0;
+    padding: 30px;
+    text-align: left;
+}
+
+.ticket-card h2 {
+    font-size: 2em;
+    margin-top: 0;
+}
+
+.ticket-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding: 15px 0;
+}
+
+.btn-black {
+    background-color: #111;
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    width: 100%;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background 0.3s;
+}
+
+.btn-black:hover {
+    background-color: #333;
+}
