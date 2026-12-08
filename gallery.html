@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Media Gallery | Wave &amp; Wire — UMT Maritime Tech &amp; Music Festival</title>
+  <link rel="stylesheet" href="CSS/gallery.css" />
+</head>
+<body>
+
+  <!-- ========== HEADER & PILL NAVIGATION ========== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">W&amp;W</span>
+        <span class="logo-text">WAVE &amp; WIRE <small>UMT</small></span>
+      </a>
+
+      <nav class="nav-pill" aria-label="Primary Navigation">
+        <button type="button" class="nav-link" data-href="index.html">Home</button>
+        <button type="button" class="nav-link" data-href="index.html#about">About</button>
+        <button type="button" class="nav-link" data-href="index.html#tech">Tech</button>
+        <button type="button" class="nav-link" data-href="index.html#lineup">Lineup</button>
+        <button type="button" class="nav-link" data-href="index.html#schedule">Schedule</button>
+        <button type="button" class="nav-link active" data-href="gallery.html">Gallery</button>
+      </nav>
+
+      <div class="header-actions">
+        <a href="register.html" class="btn-tickets" style="text-decoration:none; display:inline-block;">Tickets</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">&#9776;</button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav">
+      <a href="index.html" class="nav-link" style="text-decoration:none;">Home</a>
+      <a href="about.html" class="nav-link" style="text-decoration:none;">About</a>
+      <a href="tech.html" class="nav-link" style="text-decoration:none;">Tech Showcase</a>
+      <a href="music.html" class="nav-link" style="text-decoration:none;">Music Lineup</a>
+      <a href="schedule.html" class="nav-link" style="text-decoration:none;">Schedule</a>
+      <a href="gallery.html" class="nav-link active" style="text-decoration:none;">Media Gallery</a>
+      <a href="register.html" class="nav-link" style="text-decoration:none;">Register &amp; Tickets</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== PAGE BANNER ========== -->
+    <section class="page-banner">
+      <div class="container">
+        <span class="badge">MEDIA GALLERY &bull; #WAVEANDWIREUMT</span>
+        <h1>Festival Media Gallery</h1>
+        <p class="hero-desc" style="margin-bottom:0;">
+          Explore official promotional videos, interactive photo carousels, FSKM maritime lab highlights, and live community moments from Universiti Malaysia Terengganu.
+        </p>
+      </div>
+    </section>
+
+    <!-- ========== MODULE 1: INTERACTIVE PHOTO CAROUSEL ========== -->
+    <section class="light-section">
+      <div class="container">
+        <h2 class="section-title">Interactive Photo Carousel</h2>
+        <p class="section-subtitle">Swipe or step through snapshots from Pantai UMT stages and coastal robotics trials.</p>
+
+        <div class="carousel" id="photoCarousel">
+          <div class="carousel-slide">
+            <span class="carousel-tag" id="slideTag">HIGHLIGHT 01 / 04 &bull; COASTAL TEST BASIN</span>
+            <h3 id="slideTitle">Autonomous Surface Vessel (ASV) Sea Trials</h3>
+            <p id="slideDesc">
+              FSKM Maritime Informatics students deploying solar-assisted autonomous catamarans off Pantai UMT for real-time bathymetric mapping and water-quality telemetry.
+            </p>
+          </div>
+
+          <div class="carousel-controls">
+            <button type="button" class="btn-outline-dark" id="prevSlideBtn">&larr; Previous</button>
+            <span id="slideCounter" style="font-weight:700; font-size:0.9rem;">1 / 4</span>
+            <button type="button" class="btn-outline-dark" id="nextSlideBtn">Next &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MODULE 2: PROMO & RECAP VIDEOS ========== -->
+    <section class="navy-section">
+      <div class="container">
+        <h2 class="section-title light">Promo &amp; Recap Videos</h2>
+        <p class="section-subtitle light">Official festival trailers, stage aftermovies, and engineering documentaries.</p>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-media media-music">
+              <span>&#9654; OFFICIAL TRAILER &bull; 01:45</span>
+            </div>
+            <div class="card-body">
+              <h3>Wave &amp; Wire 2026 Festival Teaser</h3>
+              <p>A first look at the dual-concept experience uniting sunset beachfront concerts with live autonomous marine robotics at Kuala Nerus.</p>
+              <button type="button" class="link-btn video-modal-btn"
+                data-tag="OFFICIAL TRAILER"
+                data-title="Wave &amp; Wire 2026 Festival Teaser"
+                data-desc="Featuring aerial drone footage of Pantai UMT, soundchecks at the Mainstage, and sneak peeks of FSKM student-built underwater ROVs."
+                data-duration="01:45 &bull; 1080p HD">
+                Watch Preview &rarr;
+              </button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media media-tech">
+              <span>&#9654; TECH RECAP &bull; 03:12</span>
+            </div>
+            <div class="card-body">
+              <h3>From Lab to Ocean: Student Innovation</h3>
+              <p>Behind the scenes with UMT Computer Science &amp; Maritime Informatics teams testing smart buoy sensors and swarm navigation algorithms.</p>
+              <button type="button" class="link-btn video-modal-btn"
+                data-tag="TECH DOCUMENTARY"
+                data-title="From Lab to Ocean: Student Innovation"
+                data-desc="Follow FSKM student engineers from circuit prototyping in the lab to live deployment in the South China Sea coastal zone."
+                data-duration="03:12 &bull; 1080p HD">
+                Watch Preview &rarr;
+              </button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media media-pass">
+              <span>&#9654; AFTERMOVIE &bull; 02:30</span>
+            </div>
+            <div class="card-body">
+              <h3>Campus Night &amp; Coastal Beats Recap</h3>
+              <p>Relive the energy of UMT student bands, traditional Terengganu gamelan-synth fusion sets, and beachfront crowd highlights.</p>
+              <button type="button" class="link-btn video-modal-btn"
+                data-tag="EVENT AFTERMOVIE"
+                data-title="Campus Night &amp; Coastal Beats Recap"
+                data-desc="Highlights from previous UMT campus showcases bringing together students, local Terengganu families, and visiting industry partners."
+                data-duration="02:30 &bull; 1080p HD">
+                Watch Preview &rarr;
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MODULE 3: PAST CAMPUS & LAB HIGHLIGHTS ========== -->
+    <section class="light-section">
+      <div class="container">
+        <h2 class="section-title">Past Campus &amp; Lab Highlights</h2>
+        <p class="section-subtitle">Browse milestones across FSKM research labs, maritime competitions, and campus festivals.</p>
+
+        <div class="filter-bar" style="justify-content:center;">
+          <button type="button" class="filter-btn active" data-filter="all">All Highlights</button>
+          <button type="button" class="filter-btn" data-filter="lab">FSKM Maritime Labs</button>
+          <button type="button" class="filter-btn" data-filter="campus">Campus Events</button>
+          <button type="button" class="filter-btn" data-filter="community">Community Outreach</button>
+        </div>
+
+        <div class="grid-3" id="highlightsGrid">
+          <article class="card highlight-item" data-category="lab">
+            <div class="card-media media-tech">
+              <span>MARITIME INFORMATICS LAB</span>
+            </div>
+            <div class="card-body">
+              <h3>Smart Coral Reef Telemetry Buoy</h3>
+              <p>IoT-enabled acoustic and temperature sensor array developed by UMT undergraduates to monitor Terengganu marine ecosystems.</p>
+            </div>
+          </article>
+
+          <article class="card highlight-item" data-category="campus">
+            <div class="card-media media-music">
+              <span>PANTAI UMT STAGE</span>
+            </div>
+            <div class="card-body">
+              <h3>Sunset Acoustic &amp; Synth Showcase</h3>
+              <p>Over 1,200 UMT students gathered by the beachfront for live student performances, food bazaars, and interactive light installations.</p>
+            </div>
+          </article>
+
+          <article class="card highlight-item" data-category="community">
+            <div class="card-media media-pass">
+              <span>STEM &amp; PUBLIC OUTREACH</span>
+            </div>
+            <div class="card-body">
+              <h3>Kuala Nerus Youth Robotics Clinic</h3>
+              <p>Hands-on miniature ROV piloting workshops introducing Terengganu secondary school students to marine engineering careers.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MODULE 4: SOCIAL HASHTAG FEED ========== -->
+    <section class="light-section" style="padding-top:0;">
+      <div class="container">
+        <h2 class="section-title">Social Hashtag Feed</h2>
+        <p class="section-subtitle">Tag your festival photos and tech demos with <strong>#WaveAndWireUMT</strong> on Instagram and X.</p>
+
+        <div class="grid-3">
+          <div class="social-card">
+            <div class="social-head">
+              <strong>@fskm_umt</strong>
+              <span>Instagram</span>
+            </div>
+            <p>Final hull waterproof checks complete! Our autonomous surface vessel team is ready for the coastal basin demo. #WaveAndWireUMT #UMT</p>
+          </div>
+
+          <div class="social-card">
+            <div class="social-head">
+              <strong>@ariff_maritime</strong>
+              <span>X (Twitter)</span>
+            </div>
+            <p>Nothing beats watching student-built marine drones by afternoon and indie coastal bands at Pantai UMT by sunset. Claimed my free student QR pass! #WaveAndWireUMT</p>
+          </div>
+
+          <div class="social-card">
+            <div class="social-head">
+              <strong>@beautifulterengganu</strong>
+              <span>Instagram</span>
+            </div>
+            <p>Proud to partner with Universiti Malaysia Terengganu for Wave &amp; Wire—celebrating ocean technology, local music, and East Coast hospitality. #WaveAndWireUMT</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== VIDEO PREVIEW MODAL ========== -->
+  <div class="modal-backdrop" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close Modal">&times;</button>
+      <span class="badge-dark" id="modalTag">VIDEO PREVIEW</span>
+      <h3 id="modalTitle">Video Title</h3>
+      <p id="modalDesc" style="margin-top:0.5rem; color:var(--text-muted);">Video description.</p>
+      <div class="audio-preview">
+        <span style="font-size:1.4rem;">&#9654;</span>
+        <div>
+          <strong style="display:block; font-size:0.9rem;">Official Media Stream Ready</strong>
+          <small class="muted" id="modalDuration">01:45 &bull; 1080p HD</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>Contact Us</h3>
+        <p class="muted" style="margin-top:0.4rem;">
+          Faculty of Computer Science and Mathematics (FSKM), Universiti Malaysia Terengganu, 21030 Kuala Nerus, Terengganu.
+        </p>
+        <p class="muted" style="margin-top:0.4rem;">
+          <strong>Email:</strong> waveandwire@umt.edu.my &bull; <strong>Phone:</strong> +609-668 4100
+        </p>
+      </div>
+
+      <div>
+        <h3>Festival Updates Newsletter</h3>
+        <p class="muted" style="margin-top:0.4rem;">Subscribe for lineup drops, tech demo times, and campus shuttle alerts.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" id="newsletterEmail" placeholder="Enter your email address" required />
+          <button type="submit" class="btn-primary">Subscribe</button>
+        </form>
+        <p id="newsletterMsg" class="muted" style="margin-top:0.4rem;"></p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      &copy; 2026 Wave &amp; Wire: UMT Maritime Tech &amp; Music Festival. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileNav.classList.toggle('open');
+    });
+
+    // Interactive Photo Carousel
+    const slides = [
+      {
+        tag: 'HIGHLIGHT 01 / 04 • COASTAL TEST BASIN',
+        title: 'Autonomous Surface Vessel (ASV) Sea Trials',
+        desc: 'FSKM Maritime Informatics students deploying solar-assisted autonomous catamarans off Pantai UMT for real-time bathymetric mapping and water-quality telemetry.'
+      },
+      {
+        tag: 'HIGHLIGHT 02 / 04 • PANTAI UMT MAINSTAGE',
+        title: 'Sunset Coastal Music Performances',
+        desc: 'Live indie bands and Terengganu gamelan-synth fusion artists performing against the South China Sea horizon.'
+      },
+      {
+        tag: 'HIGHLIGHT 03 / 04 • FSKM TECH PAVILION',
+        title: 'Underwater ROV & Marine Sensor Exhibits',
+        desc: 'Interactive booths where visitors test remotely operated underwater vehicles and inspect live ocean data dashboards.'
+      },
+      {
+        tag: 'HIGHLIGHT 04 / 04 • CAMPUS & COMMUNITY',
+        title: 'Students, Families & Industry Networking',
+        desc: 'Bridging academic innovation with public festival culture across Kuala Nerus and Terengganu.'
+      }
+    ];
+
+    let currentSlide = 0;
+    const slideTag = document.getElementById('slideTag');
+    const slideTitle = document.getElementById('slideTitle');
+    const slideDesc = document.getElementById('slideDesc');
+    const slideCounter = document.getElementById('slideCounter');
+
+    function renderSlide(index) {
+      const item = slides[index];
+      slideTag.textContent = item.tag;
+      slideTitle.textContent = item.title;
+      slideDesc.textContent = item.desc;
+      slideCounter.textContent = `${index + 1} / ${slides.length}`;
+    }
+
+    document.getElementById('prevSlideBtn').addEventListener('click', () => {
+      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+      renderSlide(currentSlide);
+    });
+
+    document.getElementById('nextSlideBtn').addEventListener('click', () => {
+      currentSlide = (currentSlide + 1) % slides.length;
+      renderSlide(currentSlide);
+    });
+
+    // Past Campus & Lab Highlights Filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const highlightItems = document.querySelectorAll('.highlight-item');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        highlightItems.forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // Video Preview Modal
+    const videoModal = document.getElementById('videoModal');
+    const modalTag = document.getElementById('modalTag');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalDuration = document.getElementById('modalDuration');
+
+    document.querySelectorAll('.video-modal-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        modalTag.textContent = btn.dataset.tag;
+        modalTitle.textContent = btn.dataset.title;
+        modalDesc.textContent = btn.dataset.desc;
+        modalDuration.textContent = btn.dataset.duration;
+        videoModal.classList.add('open');
+      });
+    });
+
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      videoModal.classList.remove('open');
+    });
+
+    videoModal.addEventListener('click', (e) => {
+      if (e.target === videoModal) videoModal.classList.remove('open');
+    });
+
+    // Newsletter Form
+    document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('newsletterEmail').value;
+      document.getElementById('newsletterMsg').textContent = `Subscribed ${email} for Wave & Wire updates!`;
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
