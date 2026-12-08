@@ -1,3 +1,6 @@
+/* =========================================
+   WAVE & WIRE FESTIVAL - MAIN STYLES
+========================================= */
 :root {
     --tortuga-teal: #1bc7d4;
     --tortuga-teal-dark: #009ca6;
@@ -14,6 +17,44 @@ body {
     background-color: #f9f9f9;
     color: var(--text-dark);
 }
+
+/* --- NAVIGATION BAR --- */
+nav {
+    background-color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+nav .logo {
+    color: var(--tortuga-navy);
+    font-size: 1.8em;
+    font-weight: 900;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+nav .menu-links a {
+    color: var(--tortuga-navy);
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: 600;
+    font-size: 0.9em;
+    text-transform: uppercase;
+}
+
+nav .nav-buttons .btn-updates {
+    background-color: var(--tortuga-navy);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* --- TICKET SECTION --- */
 .ticket-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
