@@ -1,0 +1,252 @@
+/* =========================================
+   WAVE & WIRE FESTIVAL - SCHEDULE STYLES
+   Combines index.css (Tortuga) + Sónar Timetable UI
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
+
+:root {
+    --tortuga-teal: #1bc7d4;
+    --tortuga-teal-dark: #009ca6;
+    --tortuga-navy: #005580;
+    --tortuga-red: #ff3333;
+    --sonar-black: #111111;
+    --card-bg: #ffffff;
+    --text-dark: #333333;
+    --text-muted: #5a6a72;
+    --row-alt: #f4fbfc;
+    --border-light: #e2e8ec;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f9f9f9;
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* --- TORTUGA-STYLE BANNER HEADER --- */
+header {
+    background: linear-gradient(135deg, var(--tortuga-teal), var(--tortuga-teal-dark));
+    color: #ffffff;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+header h1 {
+    font-size: 3.2em;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 0;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+header p {
+    display: inline-block;
+    background-color: var(--tortuga-red);
+    color: #ffffff;
+    font-size: 0.95em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    padding: 6px 18px;
+    margin: 14px 0 0 0;
+    border-radius: 3px;
+}
+
+/* --- TORTUGA-STYLE NAVIGATION BAR --- */
+nav {
+    background-color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px 40px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav a {
+    color: var(--tortuga-navy);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 10px 22px;
+    border-radius: 25px;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+nav a:hover {
+    background-color: var(--tortuga-teal);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* Highlights the active Schedule link automatically */
+nav a[href="schedule.html"] {
+    background-color: var(--tortuga-navy);
+    color: #ffffff;
+}
+
+/* --- MAIN CONTENT CONTAINER (SÓNAR EDITORIAL CARD) --- */
+main {
+    max-width: 1100px;
+    margin: 45px auto;
+    padding: 45px 40px;
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    border-top: 5px solid var(--tortuga-navy);
+    box-shadow: 0 6px 20px rgba(0, 85, 128, 0.08);
+}
+
+main h2 {
+    color: var(--tortuga-navy);
+    font-size: 2.3em;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 0 8px 0;
+}
+
+main > p {
+    color: var(--text-muted);
+    font-size: 1.05em;
+    margin: 0 0 32px 0;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--border-light);
+}
+
+/* --- SÓNAR-INSPIRED TIMETABLE TABLE --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-light);
+}
+
+th {
+    background-color: var(--sonar-black);
+    color: #ffffff;
+    font-size: 0.85em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    text-align: left;
+    padding: 16px 20px;
+    border-bottom: 4px solid var(--tortuga-teal);
+}
+
+td {
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--border-light);
+    font-size: 0.98em;
+    vertical-align: middle;
+}
+
+/* Subtle alternating rows for easy scanning */
+tr:nth-child(even) td {
+    background-color: var(--row-alt);
+}
+
+/* Smooth hover transition across schedule rows */
+tr:not(:first-child) {
+    transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+tr:not(:first-child):hover td {
+    background-color: #e3f7f9;
+}
+
+/* Column 1: Time */
+td:nth-child(1) {
+    font-weight: 900;
+    color: var(--tortuga-red);
+    white-space: nowrap;
+    width: 15%;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Column 2: Event Type */
+td:nth-child(2) {
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.82em;
+    letter-spacing: 0.8px;
+    color: var(--tortuga-navy);
+    width: 22%;
+}
+
+/* Column 3: Description */
+td:nth-child(3) {
+    font-weight: 600;
+    color: var(--sonar-black);
+    width: 43%;
+}
+
+/* Column 4: Location */
+td:nth-child(4) {
+    color: var(--text-muted);
+    font-weight: 600;
+    width: 20%;
+}
+
+/* --- CONSISTENT DARK FOOTER --- */
+footer {
+    background-color: var(--sonar-black);
+    color: #e0e0e0;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 60px;
+    border-top: 4px solid var(--tortuga-teal);
+}
+
+footer p {
+    margin: 6px 0;
+    font-size: 0.9em;
+}
+
+footer a {
+    color: var(--tortuga-teal);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.25s ease;
+}
+
+footer a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* --- RESPONSIVE ADJUSTMENTS --- */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2.2em;
+    }
+
+    nav {
+        padding: 12px 15px;
+    }
+
+    main {
+        margin: 20px 15px;
+        padding: 25px 18px;
+    }
+
+    th, td {
+        padding: 12px 10px;
+        font-size: 0.88em;
+    }
+}
