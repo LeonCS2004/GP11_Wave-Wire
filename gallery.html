@@ -3,8 +3,217 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Media Gallery | Wave &amp; Wire — UMT Maritime Tech &amp; Music Festival</title>
+  <title>Media Gallery | Wave & Wire - UMT Maritime Tech & Music Festival</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="CSS/style.css" />
+
+  <style>
+    body {
+      background-color: #ffffff;
+    }
+    .white-section {
+      background-color: #ffffff;
+      color: #0f172a;
+      padding: 4rem 0;
+    }
+    .hero-font {
+      font-family: 'Montserrat', 'Arial Black', sans-serif;
+    }
+    .hero-font h1 {
+      font-family: 'Montserrat', 'Arial Black', sans-serif;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+    }
+    .hero-font .hero-sub {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .hero-font .badge {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    /* ========== GALLERY SLIDESHOW (matching tech.html) ========== */
+    .gallery-slideshow {
+      position: relative;
+      max-width: 980px;
+      margin: 0 auto;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      background: #0f172a;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
+    }
+
+    .gallery-slide {
+      display: none;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 360px;
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      animation: galleryFade 0.6s ease;
+    }
+
+    .gallery-slide.active {
+      display: block;
+    }
+
+    @keyframes galleryFade {
+      from { opacity: 0.35; transform: scale(1.015); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .gallery-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-slide-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(2, 6, 23, 0.92) 0%, rgba(2, 6, 23, 0.45) 48%, rgba(2, 6, 23, 0.1) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2.25rem 2.5rem 3rem;
+      text-align: left;
+    }
+
+    .gallery-slide-tag {
+      display: inline-block;
+      width: fit-content;
+      background: rgba(14, 165, 233, 0.25);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: #e0f2fe;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .gallery-slide-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 0.55rem;
+    }
+
+    .gallery-slide-desc {
+      max-width: 620px;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: #cbd5e1;
+      margin-bottom: 1.15rem;
+    }
+
+    .gallery-slide-cta {
+      display: inline-block;
+      width: fit-content;
+      background-color: #ffffff;
+      color: #0f172a;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.45rem;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .gallery-slide-cta:hover {
+      background-color: #e2e8f0;
+      transform: translateY(-2px);
+    }
+
+    /* Arrows */
+    .slide-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(15, 23, 42, 0.65);
+      color: #ffffff;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .slide-arrow:hover {
+      background: rgba(14, 165, 233, 0.85);
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .slide-arrow.prev { left: 16px; }
+    .slide-arrow.next { right: 16px; }
+
+    /* Dots */
+    .slide-dots {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 3;
+    }
+
+    .slide-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.4);
+      cursor: pointer;
+      padding: 0;
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .slide-dot.active {
+      width: 28px;
+      border-radius: 999px;
+      background: #38bdf8;
+    }
+
+    @media (max-width: 640px) {
+      .gallery-slide {
+        min-height: 390px;
+      }
+      .gallery-slide-overlay {
+        padding: 1.5rem 1.25rem 2.75rem;
+      }
+      .slide-arrow {
+        width: 36px;
+        height: 36px;
+        font-size: 1.1rem;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -12,7 +221,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="logo">
-        <span class="logo-text">WAVE &amp; WIRE</span>
+        <span class="logo-text">WAVE & WIRE</span>
       </a>
 
       <nav class="nav-pill" aria-label="Primary Navigation">
@@ -25,112 +234,161 @@
       </nav>
 
       <div class="header-actions">
-        <a href="register.html" class="btn-tickets" style="text-decoration:none; display:inline-block;">Tickets</a>
-        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">&#9776;</button>
+        <a href="register.html" class="btn-tickets">Get Tickets</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
       </div>
     </div>
 
     <div class="mobile-nav" id="mobileNav">
-      <a href="index.html" class="nav-link" style="text-decoration:none;">Home</a>
-      <a href="about.html" class="nav-link" style="text-decoration:none;">About</a>
-      <a href="tech.html" class="nav-link" style="text-decoration:none;">Tech Showcase</a>
-      <a href="music.html" class="nav-link" style="text-decoration:none;">Music Lineup</a>
-      <a href="schedule.html" class="nav-link" style="text-decoration:none;">Schedule</a>
-      <a href="gallery.html" class="nav-link active" style="text-decoration:none;">Media Gallery</a>
-      <a href="register.html" class="nav-link" style="text-decoration:none;">Register &amp; Tickets</a>
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="tech.html" class="nav-link">Tech Showcase</a>
+      <a href="music.html" class="nav-link">Music Lineup</a>
+      <a href="schedule.html" class="nav-link">Schedule</a>
+      <a href="gallery.html" class="nav-link active">Media Gallery</a>
+      <a href="register.html" class="nav-link">Register & Tickets</a>
     </div>
   </header>
 
   <main>
-    <!-- ========== PAGE BANNER ========== -->
-    <section class="page-banner">
+    <!-- ========== HERO BANNER ========== -->
+    <section class="page-banner hero-font" style="padding: 4.5rem 0;">
       <div class="container">
-        <span class="badge">MEDIA GALLERY &bull; #WAVEANDWIREUMT</span>
-        <h1>Festival Media Gallery</h1>
-        <p class="hero-desc" style="margin-bottom:0;">
-          Explore official promotional videos, interactive photo carousels, FSKM maritime lab highlights, and live community moments from Universiti Malaysia Terengganu.
+        <span class="badge">8–9 JANUARY 2027 • FSKM & UMT BEACH</span>
+        <h1 style="font-size: clamp(2.6rem, 6vw, 4.2rem); margin-bottom: 0.65rem;">MEDIA GALLERY</h1>
+        <p class="hero-sub" style="font-size: clamp(1rem, 2vw, 1.3rem); color: #ffffff; margin-bottom: 0.6rem;">
+          STAGE PHOTOGRAPHY, AUDIO SYSTEMS & LIVE SHOWCASE
+        </p>
+        <p class="hero-sub" style="font-size: clamp(0.85rem, 1.5vw, 1.05rem); color: #cbd5e1; margin-bottom: 2rem;">
+          HOME » GALLERY
         </p>
       </div>
     </section>
 
-    <!-- ========== MODULE 1: INTERACTIVE PHOTO CAROUSEL ========== -->
-    <section class="light-section">
+    <!-- ========== FEATURED GALLERY SLIDESHOW (WHITE BACKGROUND) ========== -->
+    <section class="white-section">
       <div class="container">
-        <h2 class="section-title">Interactive Photo Carousel</h2>
-        <p class="section-subtitle">Swipe or step through snapshots from Pantai UMT stages and coastal robotics trials.</p>
+        <h2 class="section-title" style="text-align: center; font-family: 'Montserrat', sans-serif; font-size: clamp(2rem, 4vw, 2.8rem); color: #0f172a; margin-bottom: 0.5rem;">
+          Interactive Photo Carousel
+        </h2>
+        <p class="section-subtitle" style="text-align: center; color: #475569; margin-bottom: 2.25rem;">
+          Step through snapshots of the Pantai UMT mainstage, outdoor audio rigs, sound-reactive lighting, and DSP setups.
+        </p>
 
-        <div class="carousel" id="photoCarousel">
-          <div class="carousel-slide">
-            <span class="carousel-tag" id="slideTag">HIGHLIGHT 01 / 04 &bull; COASTAL TEST BASIN</span>
-            <h3 id="slideTitle">Autonomous Surface Vessel (ASV) Sea Trials</h3>
-            <p id="slideDesc">
-              FSKM Maritime Informatics students deploying solar-assisted autonomous catamarans off Pantai UMT for real-time bathymetric mapping and water-quality telemetry.
-            </p>
+        <div class="gallery-slideshow" id="gallerySlideshow" tabindex="0" aria-roledescription="carousel" aria-label="Festival Media Slideshow">
+          <!-- Slide 1 -->
+          <div class="gallery-slide active">
+            <img src="image/maritime.jpeg" alt="Daylight beachfront mainstage at Pantai UMT" onerror="this.style.display='none'" />
+            <div class="gallery-slide-overlay">
+              <span class="gallery-slide-tag">01 / 04 • Pantai UMT Mainstage</span>
+              <h3 class="gallery-slide-title">Beachfront Mainstage & Acoustics</h3>
+              <p class="gallery-slide-desc">Open-air truss staging fitted with directional line-array speakers and balanced monitors tuned for outdoor coastal sound dispersion.</p>
+              <a href="#videos" class="gallery-slide-cta">Watch Previews ›</a>
+            </div>
           </div>
 
-          <div class="carousel-controls">
-            <button type="button" class="btn-outline-dark" id="prevSlideBtn">&larr; Previous</button>
-            <span id="slideCounter" style="font-weight:700; font-size:0.9rem;">1 / 4</span>
-            <button type="button" class="btn-outline-dark" id="nextSlideBtn">Next &rarr;</button>
+          <!-- Slide 2 -->
+          <div class="gallery-slide">
+            <img src="image/outdoor.jpeg" alt="Festival audio system speaker rig with LED waveform displays" onerror="this.style.display='none'" />
+            <div class="gallery-slide-overlay">
+              <span class="gallery-slide-tag">02 / 04 • Audio System</span>
+              <h3 class="gallery-slide-title">Outdoor Line-Array & Audio Rig</h3>
+              <p class="gallery-slide-desc">High-output festival speaker stacks linked through Audio-over-IP cabling with real-time LED spectrum and waveform visualizers.</p>
+              <a href="tech.html" class="gallery-slide-cta">Explore Tech ›</a>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="gallery-slide">
+            <img src="image/light.jpeg" alt="Sound-reactive DMX beam lighting at night on the mainstage" onerror="this.style.display='none'" />
+            <div class="gallery-slide-overlay">
+              <span class="gallery-slide-tag">03 / 04 • Stage Lighting</span>
+              <h3 class="gallery-slide-title">Sound-Reactive DMX Lighting</h3>
+              <p class="gallery-slide-desc">Nighttime moving-head beams and LED stage arrays driven by real-time bass and beat detection synced directly to the master audio feed.</p>
+              <a href="#highlights" class="gallery-slide-cta">See Highlights ›</a>
+            </div>
+          </div>
+
+          <!-- Slide 4 -->
+          <div class="gallery-slide">
+            <img src="image/dsp.jpg" alt="Real-time Digital Signal Processing audio software setup" onerror="this.style.display='none'" />
+            <div class="gallery-slide-overlay">
+              <span class="gallery-slide-tag">04 / 04 • Audio Software</span>
+              <h3 class="gallery-slide-title">Real-Time DSP & Frequency Analysis</h3>
+              <p class="gallery-slide-desc">Student-built Python, C++, and Web Audio API code filtering wind noise, preventing mic feedback, and balancing live EQ with FFT.</p>
+              <a href="tech.html#tech-details" class="gallery-slide-cta">Discover More ›</a>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <button type="button" class="slide-arrow prev" id="galleryPrev" aria-label="Previous slide">❮</button>
+          <button type="button" class="slide-arrow next" id="galleryNext" aria-label="Next slide">❯</button>
+
+          <!-- Indicators -->
+          <div class="slide-dots" role="tablist" aria-label="Slide pagination">
+            <button type="button" class="slide-dot active" data-slide="0" aria-label="Go to slide 1"></button>
+            <button type="button" class="slide-dot" data-slide="1" aria-label="Go to slide 2"></button>
+            <button type="button" class="slide-dot" data-slide="2" aria-label="Go to slide 3"></button>
+            <button type="button" class="slide-dot" data-slide="3" aria-label="Go to slide 4"></button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ========== MODULE 2: PROMO & RECAP VIDEOS ========== -->
-    <section class="navy-section">
+    <!-- ========== PROMO & RECAP VIDEOS (WHITE BACKGROUND) ========== -->
+    <section class="white-section" id="videos" style="padding-top: 1rem;">
       <div class="container">
-        <h2 class="section-title light">Promo &amp; Recap Videos</h2>
-        <p class="section-subtitle light">Official festival trailers, stage aftermovies, and engineering documentaries.</p>
+        <h2 class="section-title">Promo & Recap Videos</h2>
+        <p class="section-subtitle">Official festival teasers, audio engineering walkthroughs, and stage lighting previews.</p>
 
         <div class="grid-3">
           <article class="card">
             <div class="card-media media-music">
-              <span>&#9654; OFFICIAL TRAILER &bull; 01:45</span>
+              <span>▶ OFFICIAL TRAILER • 01:45</span>
             </div>
             <div class="card-body">
-              <h3>Wave &amp; Wire 2026 Festival Teaser</h3>
-              <p>A first look at the dual-concept experience uniting sunset beachfront concerts with live autonomous marine robotics at Kuala Nerus.</p>
+              <h3>Wave & Wire 2027 Festival Teaser</h3>
+              <p>A first look at Pantai UMT's open-air mainstage, line-array rigging, and live sound-reactive setups ahead of 8–9 January 2027.</p>
               <button type="button" class="link-btn video-modal-btn"
                 data-tag="OFFICIAL TRAILER"
-                data-title="Wave &amp; Wire 2026 Festival Teaser"
-                data-desc="Featuring aerial drone footage of Pantai UMT, soundchecks at the Mainstage, and sneak peeks of FSKM student-built underwater ROVs."
-                data-duration="01:45 &bull; 1080p HD">
-                Watch Preview &rarr;
+                data-title="Wave & Wire 2027 Festival Teaser"
+                data-desc="Featuring wide views of the Pantai UMT mainstage, outdoor speaker soundchecks, and previews of the live music and audio tech showcases."
+                data-duration="01:45 • 1080p HD">
+                Watch Preview →
               </button>
             </div>
           </article>
 
           <article class="card">
             <div class="card-media media-tech">
-              <span>&#9654; TECH RECAP &bull; 03:12</span>
+              <span>▶ TECH RECAP • 03:12</span>
             </div>
             <div class="card-body">
-              <h3>From Lab to Ocean: Student Innovation</h3>
-              <p>Behind the scenes with UMT Computer Science &amp; Maritime Informatics teams testing smart buoy sensors and swarm navigation algorithms.</p>
+              <h3>DSP to Stage: Audio Software Lab</h3>
+              <p>Behind the scenes with FSKM teams building digital EQ filters, Audio-over-IP routing patches, and real-time spectrum analyzers.</p>
               <button type="button" class="link-btn video-modal-btn"
-                data-tag="TECH DOCUMENTARY"
-                data-title="From Lab to Ocean: Student Innovation"
-                data-desc="Follow FSKM student engineers from circuit prototyping in the lab to live deployment in the South China Sea coastal zone."
-                data-duration="03:12 &bull; 1080p HD">
-                Watch Preview &rarr;
+                data-tag="TECH RECAP"
+                data-title="DSP to Stage: Audio Software Lab"
+                data-desc="Follow FSKM students from C++ and Python signal-processing prototypes in the lab to low-latency networked speaker testing on stage."
+                data-duration="03:12 • 1080p HD">
+                Watch Preview →
               </button>
             </div>
           </article>
 
           <article class="card">
             <div class="card-media media-pass">
-              <span>&#9654; AFTERMOVIE &bull; 02:30</span>
+              <span>▶ LIGHTING PREVIEW • 02:30</span>
             </div>
             <div class="card-body">
-              <h3>Campus Night &amp; Coastal Beats Recap</h3>
-              <p>Relive the energy of UMT student bands, traditional Terengganu gamelan-synth fusion sets, and beachfront crowd highlights.</p>
+              <h3>Sound-Reactive Stage & DJ Soundcheck</h3>
+              <p>Nighttime stage test showing bass and beat detection driving DMX moving-head beams and synchronized LED visuals.</p>
               <button type="button" class="link-btn video-modal-btn"
-                data-tag="EVENT AFTERMOVIE"
-                data-title="Campus Night &amp; Coastal Beats Recap"
-                data-desc="Highlights from previous UMT campus showcases bringing together students, local Terengganu families, and visiting industry partners."
-                data-duration="02:30 &bull; 1080p HD">
-                Watch Preview &rarr;
+                data-tag="STAGE PREVIEW"
+                data-title="Sound-Reactive Stage & DJ Soundcheck"
+                data-desc="See how live low-frequency kicks and synth transients trigger DMX512 fixtures and LED screens directly from the master audio feed."
+                data-duration="02:30 • 1080p HD">
+                Watch Preview →
               </button>
             </div>
           </article>
@@ -138,58 +396,88 @@
       </div>
     </section>
 
-    <!-- ========== MODULE 3: PAST CAMPUS & LAB HIGHLIGHTS ========== -->
-    <section class="light-section">
+    <!-- ========== PAST CAMPUS & LAB HIGHLIGHTS (WHITE BACKGROUND) ========== -->
+    <section class="white-section" id="highlights" style="padding-top: 1rem;">
       <div class="container">
-        <h2 class="section-title">Past Campus &amp; Lab Highlights</h2>
-        <p class="section-subtitle">Browse milestones across FSKM research labs, maritime competitions, and campus festivals.</p>
+        <h2 class="section-title">Past Campus & Lab Highlights</h2>
+        <p class="section-subtitle">Browse milestones across FSKM audio labs, stage lighting builds, and campus events.</p>
 
-        <div class="filter-bar" style="justify-content:center;">
-          <button type="button" class="filter-btn active" data-filter="all">All Highlights</button>
-          <button type="button" class="filter-btn" data-filter="lab">FSKM Maritime Labs</button>
-          <button type="button" class="filter-btn" data-filter="campus">Campus Events</button>
-          <button type="button" class="filter-btn" data-filter="community">Community Outreach</button>
+        <div class="filter-bar" style="justify-content: center;">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Highlights</button>
+          <button type="button" class="filter-btn" data-filter="audio" aria-pressed="false">Audio & DSP Labs</button>
+          <button type="button" class="filter-btn" data-filter="stage" aria-pressed="false">Stage & Lighting</button>
+          <button type="button" class="filter-btn" data-filter="campus" aria-pressed="false">Campus Events</button>
         </div>
 
         <div class="grid-3" id="highlightsGrid">
-          <article class="card highlight-item" data-category="lab">
+          <article class="card highlight-item" data-category="audio">
             <div class="card-media media-tech">
-              <span>MARITIME INFORMATICS LAB</span>
+              <span>ZONE A • AUDIO LAB</span>
             </div>
             <div class="card-body">
-              <h3>Smart Coral Reef Telemetry Buoy</h3>
-              <p>IoT-enabled acoustic and temperature sensor array developed by UMT undergraduates to monitor Terengganu marine ecosystems.</p>
+              <h3>Real-Time DSP & Noise Filtering</h3>
+              <p>Python and C++ equalizer filters, feedback suppression, and live FFT spectrum graphs tuned for windy beachfront audio.</p>
+            </div>
+          </article>
+
+          <article class="card highlight-item" data-category="audio">
+            <div class="card-media media-tech">
+              <span>FSKM NETWORKING LAB</span>
+            </div>
+            <div class="card-body">
+              <h3>Audio-over-IP Stage Routing</h3>
+              <p>Multi-channel Dante and OSC routing linking mixers, speakers, and control laptops over Ethernet with minimal latency.</p>
+            </div>
+          </article>
+
+          <article class="card highlight-item" data-category="stage">
+            <div class="card-media media-music">
+              <span>PANTAI UMT MAINSTAGE</span>
+            </div>
+            <div class="card-body">
+              <h3>Beachfront Line-Array Calibration</h3>
+              <p>Open-air acoustic balancing, stereo panning, and speaker delay alignment measured across the shoreline listening area.</p>
+            </div>
+          </article>
+
+          <article class="card highlight-item" data-category="stage">
+            <div class="card-media media-music">
+              <span>MAIN STAGE LIGHTING</span>
+            </div>
+            <div class="card-body">
+              <h3>Beat-Reactive DMX512 Lighting</h3>
+              <p>Live bass and beat triggers sending DMX signals so moving-head beams and LED screens react tightly to every drop.</p>
             </div>
           </article>
 
           <article class="card highlight-item" data-category="campus">
-            <div class="card-media media-music">
-              <span>PANTAI UMT STAGE</span>
+            <div class="card-media media-pass">
+              <span>CAMPUS EVENTS</span>
             </div>
             <div class="card-body">
-              <h3>Sunset Acoustic &amp; Synth Showcase</h3>
-              <p>Over 1,200 UMT students gathered by the beachfront for live student performances, food bazaars, and interactive light installations.</p>
+              <h3>Student Band & DJ Soundchecks</h3>
+              <p>Live rehearsals routing student performances and electronic sets through the festival's networked audio booth.</p>
             </div>
           </article>
 
-          <article class="card highlight-item" data-category="community">
+          <article class="card highlight-item" data-category="campus">
             <div class="card-media media-pass">
-              <span>STEM &amp; PUBLIC OUTREACH</span>
+              <span>FSKM OPEN LAB</span>
             </div>
             <div class="card-body">
-              <h3>Kuala Nerus Youth Robotics Clinic</h3>
-              <p>Hands-on miniature ROV piloting workshops introducing Terengganu secondary school students to marine engineering careers.</p>
+              <h3>Acoustic AI & Audio Coding Session</h3>
+              <p>Hands-on workshop exploring clipping detection, Web Audio API waveforms, and open-source visualizer sync.</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ========== MODULE 4: SOCIAL HASHTAG FEED ========== -->
-    <section class="light-section" style="padding-top:0;">
+    <!-- ========== SOCIAL HASHTAG FEED (DARK NAVY BACKGROUND) ========== -->
+    <section class="navy-section">
       <div class="container">
-        <h2 class="section-title">Social Hashtag Feed</h2>
-        <p class="section-subtitle">Tag your festival photos and tech demos with <strong>#WaveAndWireUMT</strong> on Instagram and X.</p>
+        <h2 class="section-title light">Social Hashtag Feed</h2>
+        <p class="section-subtitle light">Tag your festival photos, soundchecks, and DMX setups with <strong>#WaveAndWireUMT</strong> on Instagram and X.</p>
 
         <div class="grid-3">
           <div class="social-card">
@@ -197,15 +485,15 @@
               <strong>@fskm_umt</strong>
               <span>Instagram</span>
             </div>
-            <p>Final hull waterproof checks complete! Our autonomous surface vessel team is ready for the coastal basin demo. #WaveAndWireUMT #UMT</p>
+            <p>Audio-over-IP patches and DSP filters locked in! Our student audio team is ready for outdoor soundcheck at Pantai UMT. #WaveAndWireUMT #UMT</p>
           </div>
 
           <div class="social-card">
             <div class="social-head">
-              <strong>@ariff_maritime</strong>
+              <strong>@ariff_audio</strong>
               <span>X (Twitter)</span>
             </div>
-            <p>Nothing beats watching student-built marine drones by afternoon and indie coastal bands at Pantai UMT by sunset. Claimed my free student QR pass! #WaveAndWireUMT</p>
+            <p>Tested the beat-reactive DMX beams on the stage rig tonight—super tight sync between bass drops and the LED screens. See you 8–9 Jan 2027! #WaveAndWireUMT</p>
           </div>
 
           <div class="social-card">
@@ -213,7 +501,7 @@
               <strong>@beautifulterengganu</strong>
               <span>Instagram</span>
             </div>
-            <p>Proud to partner with Universiti Malaysia Terengganu for Wave &amp; Wire—celebrating ocean technology, local music, and East Coast hospitality. #WaveAndWireUMT</p>
+            <p>Proud to partner with Universiti Malaysia Terengganu for Wave & Wire—celebrating sound engineering, live music, and East Coast energy. #WaveAndWireUMT</p>
           </div>
         </div>
       </div>
@@ -223,15 +511,15 @@
   <!-- ========== VIDEO PREVIEW MODAL ========== -->
   <div class="modal-backdrop" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-box">
-      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close Modal">&times;</button>
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close Modal">×</button>
       <span class="badge-dark" id="modalTag">VIDEO PREVIEW</span>
       <h3 id="modalTitle">Video Title</h3>
-      <p id="modalDesc" style="margin-top:0.5rem; color:var(--text-muted);">Video description.</p>
+      <p id="modalDesc" style="margin-top: 0.5rem; color: var(--text-muted);">Video description.</p>
       <div class="audio-preview">
-        <span style="font-size:1.4rem;">&#9654;</span>
+        <span style="font-size: 1.4rem;">▶</span>
         <div>
-          <strong style="display:block; font-size:0.9rem;">Official Media Stream Ready</strong>
-          <small class="muted" id="modalDuration">01:45 &bull; 1080p HD</small>
+          <strong style="display: block; font-size: 0.9rem;">Official Media Stream Ready</strong>
+          <small class="muted" id="modalDuration">01:45 • 1080p HD</small>
         </div>
       </div>
     </div>
@@ -242,39 +530,39 @@
     <div class="container footer-grid">
       <div>
         <h3>Contact Us</h3>
-        <p class="muted" style="margin-top:0.4rem;">
+        <p class="muted" style="margin-top: 0.4rem;">
           Faculty of Computer Science and Mathematics (FSKM), Universiti Malaysia Terengganu, 21030 Kuala Nerus, Terengganu.
         </p>
-        <p class="muted" style="margin-top:0.4rem;">
-          <strong>Email:</strong> waveandwire@umt.edu.my &bull; <strong>Phone:</strong> +609-668 4100
+        <p class="muted" style="margin-top: 0.4rem;">
+          <strong>Email:</strong> waveandwire@umt.edu.my • <strong>Phone:</strong> +609-668 4100
         </p>
       </div>
 
       <div>
         <h3>Festival Updates Newsletter</h3>
-        <p class="muted" style="margin-top:0.4rem;">Subscribe for lineup drops, tech demo times, and campus shuttle alerts.</p>
+        <p class="muted" style="margin-top: 0.4rem;">Subscribe for lineup drops, tech demo times, and campus shuttle alerts.</p>
         <form class="newsletter-form" id="newsletterForm">
           <input type="email" id="newsletterEmail" placeholder="Enter your email address" required />
           <button type="submit" class="btn-primary">Subscribe</button>
         </form>
-        <p id="newsletterMsg" class="muted" style="margin-top:0.4rem;"></p>
+        <p id="newsletterMsg" class="muted" style="margin-top: 0.4rem;"></p>
       </div>
     </div>
 
     <div class="footer-bottom">
-      &copy; 2026 Wave &amp; Wire: UMT Maritime Tech &amp; Music Festival. All Rights Reserved.
+      © 2026 Wave & Wire: UMT Maritime Tech & Music Festival. All Rights Reserved.
     </div>
   </footer>
 
   <script>
-    // Navigation for data-href pill buttons
+    // Pill button navigation
     document.querySelectorAll('[data-href]').forEach((btn) => {
       btn.addEventListener('click', () => {
         window.location.href = btn.dataset.href;
       });
     });
 
-    // Mobile Menu Toggle
+    // Mobile menu toggle
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileNav = document.getElementById('mobileNav');
     if (mobileMenuBtn && mobileNav) {
@@ -283,64 +571,79 @@
       });
     }
 
-    // Interactive Photo Carousel
-    const slides = [
-      {
-        tag: 'HIGHLIGHT 01 / 04 • COASTAL TEST BASIN',
-        title: 'Autonomous Surface Vessel (ASV) Sea Trials',
-        desc: 'FSKM Maritime Informatics students deploying solar-assisted autonomous catamarans off Pantai UMT for real-time bathymetric mapping and water-quality telemetry.'
-      },
-      {
-        tag: 'HIGHLIGHT 02 / 04 • PANTAI UMT MAINSTAGE',
-        title: 'Sunset Coastal Music Performances',
-        desc: 'Live indie bands and Terengganu gamelan-synth fusion artists performing against the South China Sea horizon.'
-      },
-      {
-        tag: 'HIGHLIGHT 03 / 04 • FSKM TECH PAVILION',
-        title: 'Underwater ROV & Marine Sensor Exhibits',
-        desc: 'Interactive booths where visitors test remotely operated underwater vehicles and inspect live ocean data dashboards.'
-      },
-      {
-        tag: 'HIGHLIGHT 04 / 04 • CAMPUS & COMMUNITY',
-        title: 'Students, Families & Industry Networking',
-        desc: 'Bridging academic innovation with public festival culture across Kuala Nerus and Terengganu.'
-      }
-    ];
+    // Gallery Slideshow Logic (matching tech.html)
+    const slideshow = document.getElementById('gallerySlideshow');
+    const slides = slideshow.querySelectorAll('.gallery-slide');
+    const dots = slideshow.querySelectorAll('.slide-dot');
+    const prevBtn = document.getElementById('galleryPrev');
+    const nextBtn = document.getElementById('galleryNext');
 
     let currentSlide = 0;
-    const slideTag = document.getElementById('slideTag');
-    const slideTitle = document.getElementById('slideTitle');
-    const slideDesc = document.getElementById('slideDesc');
-    const slideCounter = document.getElementById('slideCounter');
+    let slideTimer = null;
 
-    function renderSlide(index) {
-      const item = slides[index];
-      slideTag.textContent = item.tag;
-      slideTitle.textContent = item.title;
-      slideDesc.textContent = item.desc;
-      slideCounter.textContent = `${index + 1} / ${slides.length}`;
+    function showSlide(index) {
+      currentSlide = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === currentSlide);
+      });
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentSlide);
+      });
     }
 
-    document.getElementById('prevSlideBtn').addEventListener('click', () => {
-      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
-      renderSlide(currentSlide);
+    function startAutoPlay() {
+      stopAutoPlay();
+      slideTimer = setInterval(() => showSlide(currentSlide + 1), 5000);
+    }
+
+    function stopAutoPlay() {
+      if (slideTimer) clearInterval(slideTimer);
+    }
+
+    prevBtn.addEventListener('click', () => {
+      showSlide(currentSlide - 1);
+      startAutoPlay();
     });
 
-    document.getElementById('nextSlideBtn').addEventListener('click', () => {
-      currentSlide = (currentSlide + 1) % slides.length;
-      renderSlide(currentSlide);
+    nextBtn.addEventListener('click', () => {
+      showSlide(currentSlide + 1);
+      startAutoPlay();
     });
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        showSlide(Number(dot.dataset.slide));
+        startAutoPlay();
+      });
+    });
+
+    // Pause on hover
+    slideshow.addEventListener('mouseenter', stopAutoPlay);
+    slideshow.addEventListener('mouseleave', startAutoPlay);
+
+    // Keyboard navigation when focused inside slideshow
+    slideshow.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') showSlide(currentSlide - 1);
+      if (e.key === 'ArrowRight') showSlide(currentSlide + 1);
+    });
+
+    startAutoPlay();
 
     // Past Campus & Lab Highlights Filter
     const filterBtns = document.querySelectorAll('.filter-btn');
     const highlightItems = document.querySelectorAll('.highlight-item');
 
-    filterBtns.forEach(btn => {
+    filterBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
+        filterBtns.forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
         btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+
         const filter = btn.dataset.filter;
-        highlightItems.forEach(card => {
+        highlightItems.forEach((card) => {
           card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'flex' : 'none';
         });
       });
@@ -353,7 +656,7 @@
     const modalDesc = document.getElementById('modalDesc');
     const modalDuration = document.getElementById('modalDuration');
 
-    document.querySelectorAll('.video-modal-btn').forEach(btn => {
+    document.querySelectorAll('.video-modal-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         modalTag.textContent = btn.dataset.tag;
         modalTitle.textContent = btn.dataset.title;
@@ -363,15 +666,19 @@
       });
     });
 
-    document.getElementById('closeModalBtn').addEventListener('click', () => {
+    function closeVideoModal() {
       videoModal.classList.remove('open');
-    });
+    }
 
+    document.getElementById('closeModalBtn').addEventListener('click', closeVideoModal);
     videoModal.addEventListener('click', (e) => {
-      if (e.target === videoModal) videoModal.classList.remove('open');
+      if (e.target === videoModal) closeVideoModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && videoModal.classList.contains('open')) closeVideoModal();
     });
 
-    // Newsletter Form
+    // Newsletter form feedback
     document.getElementById('newsletterForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const email = document.getElementById('newsletterEmail').value;
@@ -379,5 +686,6 @@
       e.target.reset();
     });
   </script>
+
 </body>
 </html>
