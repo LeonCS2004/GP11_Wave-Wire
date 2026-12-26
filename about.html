@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | Wave &amp; Wire - UMT Maritime Tech &amp; Music Festival</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="CSS/style.css" />
+
+  <style>
+    .hero-font {
+      font-family: 'Montserrat', 'Arial Black', sans-serif;
+    }
+    .hero-font h1 {
+      font-family: 'Montserrat', 'Arial Black', sans-serif;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+    }
+    .hero-font .hero-sub {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .hero-font .badge {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+    /* Minimal layout helper for the About story two-column block */
+    .story-split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .story-list {
+      margin: 0.75rem 0 1.25rem 1.25rem;
+      line-height: 1.7;
+    }
+    .story-quote {
+      border-left: 4px solid #0ea5e9;
+      padding: 0.75rem 1rem;
+      background: rgba(14, 165, 233, 0.08);
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== HEADER & PILL NAVIGATION ========== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-text">WAVE &amp; WIRE</span>
+      </a>
+
+      <nav class="nav-pill" aria-label="Primary Navigation">
+        <button type="button" class="nav-link" data-href="index.html">Home</button>
+        <button type="button" class="nav-link active" data-href="about.html">About</button>
+        <button type="button" class="nav-link" data-href="tech.html">Tech</button>
+        <button type="button" class="nav-link" data-href="music.html">Lineup</button>
+        <button type="button" class="nav-link" data-href="schedule.html">Schedule</button>
+        <button type="button" class="nav-link" data-href="gallery.html">Gallery</button>
+      </nav>
+
+      <div class="header-actions">
+        <a href="register.html" class="btn-tickets">Get Tickets</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">&#9776;</button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="about.html" class="nav-link active">About</a>
+      <a href="tech.html" class="nav-link">Tech Showcase</a>
+      <a href="music.html" class="nav-link">Music Lineup</a>
+      <a href="schedule.html" class="nav-link">Schedule</a>
+      <a href="gallery.html" class="nav-link">Media Gallery</a>
+      <a href="register.html" class="nav-link">Register &amp; Tickets</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== HERO BANNER (Same visual as index.html) ========== -->
+    <section class="page-banner hero-font" style="padding: 4.5rem 0;">
+      <div class="container">
+        <span class="badge">ABOUT THE FESTIVAL &bull; UMT, KUALA TERENGGANU</span>
+        <h1 style="font-size: clamp(2.6rem, 6vw, 4.2rem); margin-bottom: 0.65rem;">ABOUT US</h1>
+        <p class="hero-sub" style="font-size: clamp(1rem, 2vw, 1.3rem); color: #ffffff; margin-bottom: 0.6rem;">
+          WHERE OCEAN ENGINEERING MEETS COASTAL CULTURE
+        </p>
+        <p class="hero-sub" style="font-size: clamp(0.85rem, 1.5vw, 1.05rem); color: #cbd5e1; margin-bottom: 2rem;">
+          HOME &raquo; ABOUT US
+        </p>
+      </div>
+    </section>
+
+    <!-- ========== OUR STORY SECTION (Uses .light-section from style.css) ========== -->
+    <section class="light-section">
+      <div class="container story-split">
+        <div class="card" style="overflow: hidden;">
+          <div class="card-media media-tech" style="min-height: 290px;">
+            <span>WAVE &amp; WIRE &bull; EST. 2026</span>
+          </div>
+          <div class="card-body">
+            <h3>FSKM &amp; Pantai UMT</h3>
+            <p>Connecting Universiti Malaysia Terengganu researchers, students, and coastal communities across two days of tech and sound.</p>
+          </div>
+        </div>
+
+        <div>
+          <span class="carousel-tag">OUR STORY</span>
+          <h2 class="section-title" style="text-align: left; margin-top: 0.4rem;">Innovation By Day, Rhythm By Night</h2>
+          <p style="margin-bottom: 1rem; line-height: 1.7;">
+            Wave &amp; Wire was created by the Faculty of Computer Science and Mathematics (FSKM) at Universiti Malaysia Terengganu to bridge maritime technology with East Coast music culture.
+          </p>
+          <p style="margin-bottom: 0.5rem; line-height: 1.7;">
+            What started as a student robotics exhibition has evolved into a two-day festival designed around three core pillars:
+          </p>
+          <ul class="story-list">
+            <li>Showcasing autonomous surface vessels (ASVs) and marine sensor arrays in live coastal trials.</li>
+            <li>Promoting ocean conservation and sustainable coastal engineering.</li>
+            <li>Celebrating local indie bands, Terengganu gamelan-synth fusion, and electronic DJs at Pantai UMT.</li>
+          </ul>
+          <div class="story-quote">
+            "Empowering the next generation of maritime innovators while celebrating the heartbeat of Kuala Nerus."
+          </div>
+          <div style="display: flex; gap: 0.85rem; flex-wrap: wrap;">
+            <a href="register.html" class="btn-primary" style="text-decoration: none;">Claim Free Pass</a>
+            <a href="schedule.html" class="btn-outline-dark" style="text-decoration: none;">View Schedule</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MEET THE TEAM (3-Column .grid-3 & .card from style.css) ========== -->
+    <section class="light-section" style="padding-top: 0;">
+      <div class="container">
+        <h2 class="section-title">Meet the Wave &amp; Wire Team</h2>
+        <p class="section-subtitle">The student organizers and faculty mentors bringing FSKM tech and Pantai UMT music together.</p>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-media media-tech">
+              <span>FESTIVAL DIRECTOR</span>
+            </div>
+            <div class="card-body">
+              <h3>Alex Morgan</h3>
+              <p>Coordinates overall festival operations, venue logistics between FSKM and Pantai UMT, and partner relations.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media media-music">
+              <span>MUSIC &amp; STAGE LEAD</span>
+            </div>
+            <div class="card-body">
+              <h3>Sarah Tan</h3>
+              <p>Curates the coastal music lineup, stage production, and evening gamelan-synth fusion showcases.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media media-pass">
+              <span>TECH &amp; WEB LEAD</span>
+            </div>
+            <div class="card-body">
+              <h3>Daniel Lee</h3>
+              <p>Leads the autonomous vessel test basin schedule, student project demos, and QR digital pass platform.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CORE VALUES (Matches .navy-section + .social-card from style.css) ========== -->
+    <section class="navy-section">
+      <div class="container">
+        <h2 class="section-title light">Our Core Values</h2>
+        <p class="section-subtitle light">The principles guiding every robotics demo, stage set, and community initiative at Wave &amp; Wire.</p>
+
+        <div class="grid-3">
+          <div class="social-card">
+            <div class="social-head">
+              <strong>Ocean Stewardship</strong>
+              <span>Value 01</span>
+            </div>
+            <p>Championing sustainable marine engineering and eco-conscious coastal practices across every festival zone.</p>
+          </div>
+
+          <div class="social-card">
+            <div class="social-head">
+              <strong>Open Innovation</strong>
+              <span>Value 02</span>
+            </div>
+            <p>Giving FSKM students hands-on space to demonstrate marine robotics, informatics, and sensor prototypes publicly.</p>
+          </div>
+
+          <div class="social-card">
+            <div class="social-head">
+              <strong>Coastal Community</strong>
+              <span>Value 03</span>
+            </div>
+            <p>Uniting students, industry partners, and East Coast artists through free, accessible passes and shared culture.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER (Exact match to index.html) ========== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>Contact Us</h3>
+        <p class="muted" style="margin-top: 0.4rem;">
+          Faculty of Computer Science and Mathematics (FSKM), Universiti Malaysia Terengganu, 21030 Kuala Nerus, Terengganu.
+        </p>
+        <p class="muted" style="margin-top: 0.4rem;">
+          <strong>Email:</strong> waveandwire@umt.edu.my &bull; <strong>Phone:</strong> +609-668 4100
+        </p>
+      </div>
+
+      <div>
+        <h3>Festival Updates Newsletter</h3>
+        <p class="muted" style="margin-top: 0.4rem;">Subscribe for lineup drops, tech demo times, and campus shuttle alerts.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" id="newsletterEmail" placeholder="Enter your email address" required />
+          <button type="submit" class="btn-primary">Subscribe</button>
+        </form>
+        <p id="newsletterMsg" class="muted" style="margin-top: 0.4rem;"></p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      &copy; 2026 Wave &amp; Wire: UMT Maritime Tech &amp; Music Festival. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script>
+    // Pill button navigation
+    document.querySelectorAll('[data-href]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        window.location.href = btn.dataset.href;
+      });
+    });
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    if (mobileMenuBtn && mobileNav) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileNav.classList.toggle('open');
+      });
+    }
+
+    // Newsletter form feedback
+    document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('newsletterEmail').value;
+      document.getElementById('newsletterMsg').textContent = `Subscribed ${email} for Wave & Wire updates!`;
+      e.target.reset();
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Lineup | Wave &amp; Wire - UMT Maritime Tech &amp; Music Festival</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="CSS/style.css" />
+
+  <style>
+    .hero-font {
+      font-family: 'Montserrat', 'Arial Black', sans-serif;
+    }
+    .hero-font h1 {
+      font-family: 'Montserrat', 'Arial Black', sans-serif;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+    }
+    .hero-font .hero-sub {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .hero-font .badge {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    /* 3-Column Visual Feature Grid (inspired by your reference image) */
+    .feature-card-item {
+      text-align: center;
+    }
+    .feature-img-box {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+      margin-bottom: 1.5rem;
+    }
+    .feature-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .feature-img-box:hover img {
+      transform: scale(1.06);
+    }
+    .discover-pill {
+      position: absolute;
+      bottom: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #ffffff;
+      color: #0f172a;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.5rem 1.35rem;
+      border-radius: 999px;
+      border: none;
+      text-decoration: none;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+      white-space: nowrap;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+    .discover-pill:hover {
+      background-color: #e2e8f0;
+      transform: translateX(-50%) translateY(-2px);
+    }
+    .feature-card-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.35;
+      margin-top: 0.25rem;
+    }
+    .feature-card-sub {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-top: 0.35rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== HEADER & PILL NAVIGATION (Same as index.html & about.html) ========== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-text">WAVE &amp; WIRE</span>
+      </a>
+
+      <nav class="nav-pill" aria-label="Primary Navigation">
+        <button type="button" class="nav-link" data-href="index.html">Home</button>
+        <button type="button" class="nav-link" data-href="about.html">About</button>
+        <button type="button" class="nav-link" data-href="tech.html">Tech</button>
+        <button type="button" class="nav-link active" data-href="music.html">Lineup</button>
+        <button type="button" class="nav-link" data-href="schedule.html">Schedule</button>
+        <button type="button" class="nav-link" data-href="gallery.html">Gallery</button>
+      </nav>
+
+      <div class="header-actions">
+        <a href="register.html" class="btn-tickets">Get Tickets</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">&#9776;</button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="tech.html" class="nav-link">Tech Showcase</a>
+      <a href="music.html" class="nav-link active">Music Lineup</a>
+      <a href="schedule.html" class="nav-link">Schedule</a>
+      <a href="gallery.html" class="nav-link">Media Gallery</a>
+      <a href="register.html" class="nav-link">Register &amp; Tickets</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== HERO BANNER (Same visual as index.html & about.html) ========== -->
+    <section class="page-banner hero-font" style="padding: 4.5rem 0;">
+      <div class="container">
+        <span class="badge">25–26 DECEMBER 2026 &bull; PANTAI UMT, KUALA TERENGGANU</span>
+        <h1 style="font-size: clamp(2.6rem, 6vw, 4.2rem); margin-bottom: 0.65rem;">MUSIC LINEUP</h1>
+        <p class="hero-sub" style="font-size: clamp(1rem, 2vw, 1.3rem); color: #ffffff; margin-bottom: 0.6rem;">
+          TWO NIGHTS OF COASTAL SOUND &amp; LIVE ENERGY
+        </p>
+        <p class="hero-sub" style="font-size: clamp(0.85rem, 1.5vw, 1.05rem); color: #cbd5e1; margin-bottom: 2rem;">
+          HOME &raquo; LINEUP
+        </p>
+      </div>
+    </section>
+
+    <!-- ========== UNIQUE FEATURES / FESTIVAL STAGES (Dark 3-Column Pill-Button Showcase) ========== -->
+    <section class="navy-section">
+      <div class="container">
+        <h2 class="section-title light" style="text-align: center; font-family: 'Montserrat', sans-serif; font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 0.5rem;">
+          Unique Features
+        </h2>
+        <p class="section-subtitle light" style="text-align: center; margin-bottom: 2.75rem;">
+          Discover custom coastal stages, regional DJs, and interactive beachfront experiences at Pantai UMT.
+        </p>
+
+        <div class="grid-3">
+          <!-- Card 1 -->
+          <div class="feature-card-item">
+            <div class="feature-img-box">
+              <img src="images/stage-design.jpg" alt="Maritime-Themed Stage Designs" />
+              <a href="schedule.html" class="discover-pill">Discover More &rsaquo;</a>
+            </div>
+            <h3 class="feature-card-title">Maritime-Themed<br />Stage Designs</h3>
+            <p class="feature-card-sub">Open-air beachfront production synced with LED ocean visuals.</p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="feature-card-item">
+            <div class="feature-img-box">
+              <img src="images/lineup-djs.jpg" alt="Diverse Lineup of Global & Local DJs" />
+              <a href="#artists-grid" class="discover-pill">Discover More &rsaquo;</a>
+            </div>
+            <h3 class="feature-card-title">Diverse Lineup of<br />Global &amp; Local DJs</h3>
+            <p class="feature-card-sub">Indie bands, electronic DJs, and Terengganu gamelan-synth fusion.</p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="feature-card-item">
+            <div class="feature-img-box">
+              <img src="images/immersive-exp.jpg" alt="Interactive & Immersive Experience" />
+              <a href="gallery.html" class="discover-pill">Discover More &rsaquo;</a>
+            </div>
+            <h3 class="feature-card-title">Interactive &amp; Immersive<br />Experience</h3>
+            <p class="feature-card-sub">Sound-reactive light installations right beside the South China Sea.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FEATURED ARTISTS (Uses .light-section + .grid-3 + .card from style.css) ========== -->
+    <section class="light-section" id="artists-grid">
+      <div class="container">
+        <h2 class="section-title">Headliners &amp; Performers</h2>
+        <p class="section-subtitle">Catch live performances across the Main Beach Stage and Sunset Synth Deck.</p>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-media media-music">
+              <span>DAY 1 &bull; 9:00 PM</span>
+            </div>
+            <div class="card-body">
+              <h3>Gamelan Pulse</h3>
+              <p>A signature fusion blending traditional Terengganu gamelan percussion with analog synthesizers and deep bass.</p>
+              <a href="schedule.html" class="link-btn" style="text-decoration: none;">See Set Time &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media media-tech">
+              <span>DAY 1 &bull; 10:30 PM</span>
+            </div>
+            <div class="card-body">
+              <h3>DJ Ariff Wave</h3>
+              <p>Progressive house and melodic coastal beats paired with live DMX lighting controlled by marine sensor data.</p>
+              <a href="schedule.html" class="link-btn" style="text-decoration: none;">See Set Time &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media media-pass">
+              <span>DAY 2 &bull; 9:30 PM</span>
+            </div>
+            <div class="card-body">
+              <h3>The Shoreline Collective</h3>
+              <p>East Coast indie rock favorites closing out Wave &amp; Wire with an electric sunset-to-midnight beachfront set.</p>
+              <a href="schedule.html" class="link-btn" style="text-decoration: none;">See Set Time &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER (Exact match to index.html & about.html) ========== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>Contact Us</h3>
+        <p class="muted" style="margin-top: 0.4rem;">
+          Faculty of Computer Science and Mathematics (FSKM), Universiti Malaysia Terengganu, 21030 Kuala Nerus, Terengganu.
+        </p>
+        <p class="muted" style="margin-top: 0.4rem;">
+          <strong>Email:</strong> waveandwire@umt.edu.my &bull; <strong>Phone:</strong> +609-668 4100
+        </p>
+      </div>
+
+      <div>
+        <h3>Festival Updates Newsletter</h3>
+        <p class="muted" style="margin-top: 0.4rem;">Subscribe for lineup drops, tech demo times, and campus shuttle alerts.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" id="newsletterEmail" placeholder="Enter your email address" required />
+          <button type="submit" class="btn-primary">Subscribe</button>
+        </form>
+        <p id="newsletterMsg" class="muted" style="margin-top: 0.4rem;"></p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      &copy; 2026 Wave &amp; Wire: UMT Maritime Tech &amp; Music Festival. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script>
+    // Pill button navigation
+    document.querySelectorAll('[data-href]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        window.location.href = btn.dataset.href;
+      });
+    });
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    if (mobileMenuBtn && mobileNav) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileNav.classList.toggle('open');
+      });
+    }
+
+    // Newsletter form feedback
+    document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('newsletterEmail').value;
+      document.getElementById('newsletterMsg').textContent = `Subscribed ${email} for Wave & Wire updates!`;
+      e.target.reset();
+    });
+  </script>
+
+</body>
+</html>

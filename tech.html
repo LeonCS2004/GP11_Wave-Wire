@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech Showcase | Wave &amp; Wire - UMT Maritime Tech &amp; Music Festival</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="CSS/style.css" />
+
+  <style>
+    body {
+      background-color: #ffffff;
+    }
+    .white-section {
+      background-color: #ffffff;
+      color: #0f172a;
+      padding: 4rem 0;
+    }
+    .hero-font {
+      font-family: 'Montserrat', 'Arial Black', sans-serif;
+    }
+    .hero-font h1 {
+      font-family: 'Montserrat', 'Arial Black', sans-serif;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+    }
+    .hero-font .hero-sub {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .hero-font .badge {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    /* ========== TECH SLIDESHOW (on white background) ========== */
+    .tech-slideshow {
+      position: relative;
+      max-width: 980px;
+      margin: 0 auto;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      background: #0f172a;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
+    }
+
+    .tech-slide {
+      display: none;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 360px;
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      animation: techFade 0.6s ease;
+    }
+
+    .tech-slide.active {
+      display: block;
+    }
+
+    @keyframes techFade {
+      from { opacity: 0.35; transform: scale(1.015); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .tech-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tech-slide-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(2, 6, 23, 0.92) 0%, rgba(2, 6, 23, 0.45) 48%, rgba(2, 6, 23, 0.1) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2.25rem 2.5rem 3rem;
+      text-align: left;
+    }
+
+    .tech-slide-tag {
+      display: inline-block;
+      width: fit-content;
+      background: rgba(14, 165, 233, 0.25);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: #e0f2fe;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .tech-slide-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 0.55rem;
+    }
+
+    .tech-slide-desc {
+      max-width: 620px;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: #cbd5e1;
+      margin-bottom: 1.15rem;
+    }
+
+    .tech-slide-cta {
+      display: inline-block;
+      width: fit-content;
+      background-color: #ffffff;
+      color: #0f172a;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.45rem;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .tech-slide-cta:hover {
+      background-color: #e2e8f0;
+      transform: translateY(-2px);
+    }
+
+    /* Arrows */
+    .slide-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(15, 23, 42, 0.65);
+      color: #ffffff;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .slide-arrow:hover {
+      background: rgba(14, 165, 233, 0.85);
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .slide-arrow.prev { left: 16px; }
+    .slide-arrow.next { right: 16px; }
+
+    /* Dots */
+    .slide-dots {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 3;
+    }
+
+    .slide-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.4);
+      cursor: pointer;
+      padding: 0;
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .slide-dot.active {
+      width: 28px;
+      border-radius: 999px;
+      background: #38bdf8;
+    }
+
+    @media (max-width: 640px) {
+      .tech-slide {
+        min-height: 390px;
+      }
+      .tech-slide-overlay {
+        padding: 1.5rem 1.25rem 2.75rem;
+      }
+      .slide-arrow {
+        width: 36px;
+        height: 36px;
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== HEADER & PILL NAVIGATION ========== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-text">WAVE &amp; WIRE</span>
+      </a>
+
+      <nav class="nav-pill" aria-label="Primary Navigation">
+        <button type="button" class="nav-link" data-href="index.html">Home</button>
+        <button type="button" class="nav-link" data-href="about.html">About</button>
+        <button type="button" class="nav-link active" data-href="tech.html">Tech</button>
+        <button type="button" class="nav-link" data-href="music.html">Lineup</button>
+        <button type="button" class="nav-link" data-href="schedule.html">Schedule</button>
+        <button type="button" class="nav-link" data-href="gallery.html">Gallery</button>
+      </nav>
+
+      <div class="header-actions">
+        <a href="register.html" class="btn-tickets">Get Tickets</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">&#9776;</button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="tech.html" class="nav-link active">Tech Showcase</a>
+      <a href="music.html" class="nav-link">Music Lineup</a>
+      <a href="schedule.html" class="nav-link">Schedule</a>
+      <a href="gallery.html" class="nav-link">Media Gallery</a>
+      <a href="register.html" class="nav-link">Register &amp; Tickets</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== HERO BANNER ========== -->
+    <section class="page-banner hero-font" style="padding: 4.5rem 0;">
+      <div class="container">
+        <span class="badge">25–26 DECEMBER 2026 &bull; FSKM COASTAL TEST BASIN, UMT</span>
+        <h1 style="font-size: clamp(2.6rem, 6vw, 4.2rem); margin-bottom: 0.65rem;">TECH SHOWCASE</h1>
+        <p class="hero-sub" style="font-size: clamp(1rem, 2vw, 1.3rem); color: #ffffff; margin-bottom: 0.6rem;">
+          AUTONOMOUS VESSELS, MARINE SENSORS &amp; OCEAN AI
+        </p>
+        <p class="hero-sub" style="font-size: clamp(0.85rem, 1.5vw, 1.05rem); color: #cbd5e1; margin-bottom: 2rem;">
+          HOME &raquo; TECH
+        </p>
+      </div>
+    </section>
+
+    <!-- ========== FEATURED TECHNOLOGIES SLIDESHOW (WHITE BACKGROUND) ========== -->
+    <section class="white-section">
+      <div class="container">
+        <h2 class="section-title" style="text-align: center; font-family: 'Montserrat', sans-serif; font-size: clamp(2rem, 4vw, 2.8rem); color: #0f172a; margin-bottom: 0.5rem;">
+          Featured Technologies
+        </h2>
+        <p class="section-subtitle" style="text-align: center; color: #475569; margin-bottom: 2.25rem;">
+          Explore live maritime engineering demonstrations built by FSKM students and research teams.
+        </p>
+
+        <div class="tech-slideshow" id="techSlideshow" aria-roledescription="carousel" aria-label="Featured Technologies Slideshow">
+          <!-- Slide 1 -->
+          <div class="tech-slide active">
+            <img src="images/asv-vessel.jpg" alt="Autonomous Surface Vessel (ASV)" />
+            <div class="tech-slide-overlay">
+              <span class="tech-slide-tag">01 / 03 &bull; Robotics</span>
+              <h3 class="tech-slide-title">Autonomous Surface Vessels (ASVs)</h3>
+              <p class="tech-slide-desc">Self-navigating coastal drones equipped for bathymetric mapping, obstacle avoidance, and automated water sampling at the FSKM test basin.</p>
+              <a href="#tech-details" class="tech-slide-cta">Discover More &rsaquo;</a>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="tech-slide">
+            <img src="images/smart-buoy.jpg" alt="IoT Smart Buoy Sensor Array" />
+            <div class="tech-slide-overlay">
+              <span class="tech-slide-tag">02 / 03 &bull; IoT Telemetry</span>
+              <h3 class="tech-slide-title">Smart Buoy IoT Sensor Arrays</h3>
+              <p class="tech-slide-desc">Solar-powered buoys streaming live tide, salinity, and sea-surface temperature telemetry over LoRaWAN directly to our coastal dashboard.</p>
+              <a href="#tech-details" class="tech-slide-cta">Discover More &rsaquo;</a>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="tech-slide">
+            <img src="images/underwater-rov.jpg" alt="Underwater Robotics & Coral AI" />
+            <div class="tech-slide-overlay">
+              <span class="tech-slide-tag">03 / 03 &bull; Ocean AI</span>
+              <h3 class="tech-slide-title">Underwater ROVs &amp; Coral Vision AI</h3>
+              <p class="tech-slide-desc">Compact submersibles running embedded computer vision models to detect marine debris and monitor coral reef health in real time.</p>
+              <a href="gallery.html" class="tech-slide-cta">View Gallery &rsaquo;</a>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <button type="button" class="slide-arrow prev" id="techPrev" aria-label="Previous slide">&#10094;</button>
+          <button type="button" class="slide-arrow next" id="techNext" aria-label="Next slide">&#10095;</button>
+
+          <!-- Indicators -->
+          <div class="slide-dots" role="tablist" aria-label="Slide pagination">
+            <button type="button" class="slide-dot active" data-slide="0" aria-label="Go to slide 1"></button>
+            <button type="button" class="slide-dot" data-slide="1" aria-label="Go to slide 2"></button>
+            <button type="button" class="slide-dot" data-slide="2" aria-label="Go to slide 3"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== INNOVATION TRACKS & DEMOS (WHITE BACKGROUND) ========== -->
+    <section class="white-section" id="tech-details" style="padding-top: 1rem;">
+      <div class="container">
+        <h2 class="section-title">Live Demonstration Zones</h2>
+        <p class="section-subtitle">Visit our interactive FSKM booths and test basin for hands-on sessions across both festival days.</p>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-media media-tech">
+              <span>ZONE A &bull; TEST BASIN</span>
+            </div>
+            <div class="card-body">
+              <h3>ASV Sea Trials</h3>
+              <p>Watch autonomous surface vessels complete waypoint navigation, obstacle avoidance, and live telemetry transmission.</p>
+              <a href="schedule.html" class="link-btn" style="text-decoration: none;">See Demo Times &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media media-pass">
+              <span>ZONE B &bull; IOT LAB</span>
+            </div>
+            <div class="card-body">
+              <h3>Coastal Data Dashboard</h3>
+              <p>Interact with real-time ocean metrics collected from Pantai UMT smart buoys and LoRaWAN relay stations.</p>
+              <a href="schedule.html" class="link-btn" style="text-decoration: none;">See Demo Times &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media media-music">
+              <span>ZONE C &bull; SOUND &amp; LIGHT</span>
+            </div>
+            <div class="card-body">
+              <h3>Sensor-Reactive Stage Tech</h3>
+              <p>Discover how live wave-height and wind-speed sensors drive DMX lighting patterns for our evening music stage.</p>
+              <a href="music.html" class="link-btn" style="text-decoration: none;">Explore Lineup &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CORE ENGINEERING STACK (ORIGINAL DARK NAVY BACKGROUND) ========== -->
+    <section class="navy-section">
+      <div class="container">
+        <h2 class="section-title light">Core Engineering Stack</h2>
+        <p class="section-subtitle light">The hardware and software powering Wave &amp; Wire's student showcases.</p>
+
+        <div class="grid-3">
+          <div class="social-card">
+            <div class="social-head">
+              <strong>Edge AI &amp; Vision</strong>
+              <span>Software</span>
+            </div>
+            <p>Lightweight neural networks deployed on embedded boards to detect marine debris and classify coral reef conditions underwater.</p>
+          </div>
+
+          <div class="social-card">
+            <div class="social-head">
+              <strong>LoRaWAN Telemetry</strong>
+              <span>Connectivity</span>
+            </div>
+            <p>Long-range, low-power wireless links relaying offshore sensor readings back to the FSKM coastal station in real time.</p>
+          </div>
+
+          <div class="social-card">
+            <div class="social-head">
+              <strong>Solar &amp; Hydro Power</strong>
+              <span>Sustainability</span>
+            </div>
+            <p>Energy-harvesting enclosures keeping smart buoys and acoustic monitoring nodes running continuously with minimal maintenance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>Contact Us</h3>
+        <p class="muted" style="margin-top: 0.4rem;">
+          Faculty of Computer Science and Mathematics (FSKM), Universiti Malaysia Terengganu, 21030 Kuala Nerus, Terengganu.
+        </p>
+        <p class="muted" style="margin-top: 0.4rem;">
+          <strong>Email:</strong> waveandwire@umt.edu.my &bull; <strong>Phone:</strong> +609-668 4100
+        </p>
+      </div>
+
+      <div>
+        <h3>Festival Updates Newsletter</h3>
+        <p class="muted" style="margin-top: 0.4rem;">Subscribe for lineup drops, tech demo times, and campus shuttle alerts.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" id="newsletterEmail" placeholder="Enter your email address" required />
+          <button type="submit" class="btn-primary">Subscribe</button>
+        </form>
+        <p id="newsletterMsg" class="muted" style="margin-top: 0.4rem;"></p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      &copy; 2026 Wave &amp; Wire: UMT Maritime Tech &amp; Music Festival. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script>
+    // Pill button navigation
+    document.querySelectorAll('[data-href]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        window.location.href = btn.dataset.href;
+      });
+    });
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    if (mobileMenuBtn && mobileNav) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileNav.classList.toggle('open');
+      });
+    }
+
+    // Tech Slideshow Logic
+    const slideshow = document.getElementById('techSlideshow');
+    const slides = slideshow.querySelectorAll('.tech-slide');
+    const dots = slideshow.querySelectorAll('.slide-dot');
+    const prevBtn = document.getElementById('techPrev');
+    const nextBtn = document.getElementById('techNext');
+
+    let currentSlide = 0;
+    let slideTimer = null;
+
+    function showSlide(index) {
+      currentSlide = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === currentSlide);
+      });
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentSlide);
+      });
+    }
+
+    function startAutoPlay() {
+      stopAutoPlay();
+      slideTimer = setInterval(() => showSlide(currentSlide + 1), 5000);
+    }
+
+    function stopAutoPlay() {
+      if (slideTimer) clearInterval(slideTimer);
+    }
+
+    prevBtn.addEventListener('click', () => {
+      showSlide(currentSlide - 1);
+      startAutoPlay();
+    });
+
+    nextBtn.addEventListener('click', () => {
+      showSlide(currentSlide + 1);
+      startAutoPlay();
+    });
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        showSlide(Number(dot.dataset.slide));
+        startAutoPlay();
+      });
+    });
+
+    // Pause on hover
+    slideshow.addEventListener('mouseenter', stopAutoPlay);
+    slideshow.addEventListener('mouseleave', startAutoPlay);
+
+    // Keyboard navigation when focused inside slideshow
+    slideshow.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') showSlide(currentSlide - 1);
+      if (e.key === 'ArrowRight') showSlide(currentSlide + 1);
+    });
+
+    startAutoPlay();
+
+    // Newsletter form feedback
+    document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('newsletterEmail').value;
+      document.getElementById('newsletterMsg').textContent = `Subscribed ${email} for Wave & Wire updates!`;
+      e.target.reset();
+    });
+  </script>
+
+</body>
+</html>

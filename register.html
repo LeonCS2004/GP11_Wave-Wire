@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <link rel="stylesheet" href="CSS/register.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <main class="container">
+        <form id="registerForm" class="registration-card" action="#" method="POST" novalidate>
+            <header class="form-header">
+                <h2>Registration Form</h2>
+            </header>
+            
+            <div class="form-body">
+                <!-- Status message box for JS feedback -->
+                <div id="formMessage" class="form-message" aria-live="polite"></div>
+
+                <div class="input-group">
+                    <input type="text" id="first-name" name="first_name" placeholder="First name" required autocomplete="given-name">
+                </div>
+                
+                <div class="input-group">
+                    <input type="text" id="last-name" name="last_name" placeholder="Last name" required autocomplete="family-name">
+                </div>
+                
+                <div class="input-group">
+                    <input type="email" id="email" name="email" placeholder="Email" required autocomplete="email">
+                </div>
+                
+                <div class="input-group">
+                    <input type="password" id="password" name="password" placeholder="Password" required autocomplete="new-password">
+                </div>
+                
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <span class="custom-checkbox"></span>
+                        <span class="checkbox-text">
+                            I understand and agree with the <a href="#" class="policy-link">Terms &amp; Conditions</a> and <a href="#" class="policy-link">Privacy Policy</a>.
+                        </span>
+                    </label>
+                    <p class="confirmation-note">Registration confirmation will be emailed to you.</p>
+                </div>
+                
+                <div class="button-container">
+                    <button type="submit" class="register-btn">Register</button>
+                </div>
+            </div>
+        </form>
+    </main>
+
+    <!-- Link JavaScript file -->
+    <script src="Java/script.js"></script>
+</body>
+</html>
