@@ -7,27 +7,23 @@ document.addEventListener("DOMContentLoaded", () => {
     const termsCheckbox = document.getElementById("terms");
     const messageBox = document.getElementById("formMessage");
 
-    // Helper to display status messages
     function showMessage(text, type) {
         messageBox.textContent = text;
         messageBox.className = `form-message ${type}`;
         messageBox.style.display = "block";
     }
 
-    // Helper to clear status message
     function clearMessage() {
         messageBox.textContent = "";
         messageBox.className = "form-message";
         messageBox.style.display = "none";
     }
 
-    // Email validation regex
     function isValidEmail(emailValue) {
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         return emailRegex.test(emailValue);
     }
 
-    // Form submit event
     form.addEventListener("submit", (event) => {
         event.preventDefault();
         clearMessage();
@@ -37,7 +33,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const emailVal = email.value.trim();
         const passVal = password.value;
 
-        // Validation checks
         if (firstVal.length < 2) {
             showMessage("Please enter a valid first name (at least 2 characters).", "error");
             firstName.focus();
@@ -67,10 +62,8 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        // Simulate successful registration
         showMessage(`Registration successful! Welcome, ${firstVal} ${lastVal}. Confirmation will be emailed to ${emailVal}.`, "success");
 
-        // Reset the form after successful submission
         form.reset();
     });
 });

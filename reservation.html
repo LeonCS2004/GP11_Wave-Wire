@@ -32,7 +32,6 @@
       letter-spacing: 0.08em;
     }
 
-    /* Reservation Form Layout */
     .reservation-card {
       max-width: 780px;
       margin: 0 auto;
@@ -141,8 +140,6 @@
   </style>
 </head>
 <body>
-
-  <!-- ========== HEADER & PILL NAVIGATION ========== -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="logo">
@@ -177,7 +174,6 @@
   </header>
 
   <main>
-    <!-- ========== HERO BANNER ========== -->
     <section class="page-banner hero-font" style="padding: 4.5rem 0;">
       <div class="container">
         <span class="badge">25–26 DECEMBER 2026 &bull; FSKM &amp; PANTAI UMT, KUALA TERENGGANU</span>
@@ -191,7 +187,6 @@
       </div>
     </section>
 
-    <!-- ========== RESERVATION FORM SECTION ========== -->
     <section class="light-section">
       <div class="container">
         <h2 class="section-title">Reserve Your Experience</h2>
@@ -276,7 +271,6 @@
       </div>
     </section>
 
-    <!-- ========== QUICK INFO (Matches .navy-section + .social-card) ========== -->
     <section class="navy-section">
       <div class="container">
         <h2 class="section-title light">Reservation Guidelines</h2>
@@ -311,7 +305,6 @@
     </section>
   </main>
 
-  <!-- ========== FOOTER ========== -->
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
@@ -340,19 +333,15 @@
     </div>
   </footer>
 
-  <!-- Link to your shared script -->
   <script src="Java/script.js"></script>
 
-  <!-- Reservation form validation & confirmation script -->
   <script>
-    // Pill button navigation (safe fallback if not already in Java/script.js)
     document.querySelectorAll('[data-href]').forEach((btn) => {
       btn.addEventListener('click', () => {
         window.location.href = btn.dataset.href;
       });
     });
 
-    // Mobile menu toggle
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileNav = document.getElementById('mobileNav');
     if (mobileMenuBtn && mobileNav) {
@@ -361,7 +350,6 @@
       });
     }
 
-    // Reservation form handling
     const reservationForm = document.getElementById('reservationForm');
     const reservationMsg = document.getElementById('reservationMsg');
 
@@ -395,10 +383,8 @@
           return;
         }
 
-        // Generate a simple reservation code
         const refCode = 'WW-' + Math.floor(100000 + Math.random() * 900000);
 
-        // Save latest reservation in localStorage
         const reservationData = { refCode, name, email, phone, guests, zone, date, time };
         localStorage.setItem('ww_last_reservation', JSON.stringify(reservationData));
 
@@ -416,7 +402,6 @@
       });
     }
 
-    // Newsletter form feedback
     const newsletterForm = document.getElementById('newsletterForm');
     if (newsletterForm) {
       newsletterForm.addEventListener('submit', (e) => {

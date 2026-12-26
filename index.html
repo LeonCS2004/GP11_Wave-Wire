@@ -36,7 +36,6 @@
 </head>
 <body>
 
-  <!-- ========== HEADER & PILL NAVIGATION ========== -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="logo">
@@ -70,7 +69,6 @@
   </header>
 
   <main>
-    <!-- ========== HERO BANNER (Updated with Montserrat 900 Display Font) ========== -->
     <section class="page-banner hero-font" style="padding: 4.5rem 0;">
       <div class="container">
         <span class="badge">25–26 DECEMBER 2026 &bull; FSKM &amp; PANTAI UMT, KUALA TERENGGANU</span>
@@ -88,7 +86,6 @@
       </div>
     </section>
 
-    <!-- ========== PLAN YOUR FESTIVAL (3-Column Grid from style.css) ========== -->
     <section class="light-section">
       <div class="container">
         <h2 class="section-title">Festival Highlights</h2>
@@ -131,7 +128,6 @@
       </div>
     </section>
 
-    <!-- ========== EVENT EXPERIENCE CAROUSEL (Matches .carousel in style.css) ========== -->
     <section class="light-section" style="padding-top: 0;">
       <div class="container">
         <div class="carousel">
@@ -151,7 +147,6 @@
       </div>
     </section>
 
-    <!-- ========== SPONSORS & PARTNERS (Matches .navy-section + .social-card in style.css) ========== -->
     <section class="navy-section">
       <div class="container">
         <h2 class="section-title light">Sponsors &amp; Academic Partners</h2>
@@ -186,7 +181,6 @@
     </section>
   </main>
 
-  <!-- ========== FOOTER (Matches .site-footer in style.css) ========== -->
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
@@ -216,14 +210,12 @@
   </footer>
 
   <script>
-    // Pill button navigation
     document.querySelectorAll('[data-href]').forEach((btn) => {
       btn.addEventListener('click', () => {
         window.location.href = btn.dataset.href;
       });
     });
 
-    // Mobile menu toggle
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileNav = document.getElementById('mobileNav');
     if (mobileMenuBtn && mobileNav) {
@@ -232,7 +224,6 @@
       });
     }
 
-    // Home Highlights Carousel
     const homeSlides = [
       {
         tag: 'EXPERIENCE 01 / 03 • DUAL CONCEPT',
