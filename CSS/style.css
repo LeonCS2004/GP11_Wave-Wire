@@ -146,6 +146,14 @@ body {
 .page-banner {
   padding: 3rem 0;
   text-align: center;
+  color: #ffffff;
+  background-color: var(--navy-dark);
+  background-image:
+    linear-gradient(135deg, rgba(10, 31, 60, 0.45), rgba(19, 49, 92, 0.35)),
+    url("../image/banner.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .page-banner h1 {
