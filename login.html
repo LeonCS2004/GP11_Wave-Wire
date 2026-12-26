@@ -7,259 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-
-    body {
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: linear-gradient(135deg, #1b2232 0%, #242d40 50%, #1a2130 100%);
-      padding: 24px;
-      color: #ffffff;
-    }
-
-    /* Main Split Card */
-    .login-card {
-      width: 100%;
-      max-width: 900px;
-      min-height: 540px;
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
-      background: #2f3b4f;
-    }
-
-    /* Left Image Panel */
-    .login-visual {
-      position: relative;
-      background:
-        linear-gradient(135deg, rgba(15, 23, 42, 0.35), rgba(15, 23, 42, 0.72)),
-        url('image/login-bg.jpeg') center/cover no-repeat,
-        linear-gradient(135deg, #0f172a 0%, #1e3a5f 55%, #0c4a6e 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 36px;
-    }
-
-    .visual-brand {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 900;
-      font-size: 1.65rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #ffffff;
-      text-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
-      margin-bottom: 6px;
-    }
-
-    .visual-sub {
-      font-size: 0.82rem;
-      color: #cbd5e1;
-      letter-spacing: 0.04em;
-    }
-
-    /* Right Form Panel */
-    .login-panel {
-      background: linear-gradient(160deg, #3c4b62 0%, #2c3547 55%, #262e3e 100%);
-      padding: 46px 42px 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    /* Top Tabs: Sign In / Sign Up */
-    .auth-tabs {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 34px;
-    }
-
-    .auth-tab {
-      font-size: 1.15rem;
-      font-weight: 500;
-      color: #94a3b8;
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-
-    .auth-tab.active {
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    .auth-tab:hover {
-      color: #e2e8f0;
-    }
-
-    /* Feedback Message */
-    .login-msg {
-      display: none;
-      font-size: 0.78rem;
-      padding: 9px 12px;
-      border-radius: 6px;
-      margin-bottom: 18px;
-      line-height: 1.4;
-    }
-
-    .login-msg.error {
-      background: rgba(239, 68, 68, 0.2);
-      border: 1px solid rgba(248, 113, 113, 0.45);
-      color: #fecaca;
-    }
-
-    .login-msg.success {
-      background: rgba(56, 189, 248, 0.2);
-      border: 1px solid rgba(56, 189, 248, 0.5);
-      color: #e0f2fe;
-    }
-
-    /* Minimal Underline Inputs */
-    .field-group {
-      margin-bottom: 22px;
-    }
-
-    .field-group label {
-      display: block;
-      font-size: 0.72rem;
-      color: #94a3b8;
-      margin-bottom: 6px;
-      letter-spacing: 0.02em;
-    }
-
-    .field-group input {
-      width: 100%;
-      background: transparent;
-      border: none;
-      border-bottom: 1px solid rgba(226, 232, 240, 0.45);
-      padding: 8px 2px;
-      color: #ffffff;
-      font-size: 0.88rem;
-      outline: none;
-      transition: border-color 0.2s ease;
-    }
-
-    .field-group input::placeholder {
-      color: #64748b;
-    }
-
-    .field-group input:focus {
-      border-bottom-color: #38bdf8;
-    }
-
-    /* Options Row */
-    .form-options {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.73rem;
-      margin: 18px 0 26px;
-      gap: 10px;
-    }
-
-    .remember-label {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      color: #e2e8f0;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .remember-label input {
-      accent-color: #38bdf8;
-      cursor: pointer;
-    }
-
-    .forgot-link {
-      color: #38bdf8;
-      text-decoration: none;
-    }
-
-    .forgot-link:hover {
-      text-decoration: underline;
-    }
-
-    /* Cyan Pill Buttons */
-    .btn-cyan {
-      width: 100%;
-      padding: 12px;
-      border: none;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #22d3ee 0%, #38bdf8 50%, #60d5fa 100%);
-      color: #ffffff;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(34, 211, 238, 0.28);
-      transition: transform 0.15s ease, filter 0.2s ease;
-    }
-
-    .btn-cyan:hover {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
-    }
-
-    .btn-cyan:active {
-      transform: scale(0.98);
-    }
-
-    .divider {
-      text-align: center;
-      font-size: 0.72rem;
-      color: #94a3b8;
-      margin: 14px 0;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    /* Bottom Links */
-    .panel-footer {
-      text-align: center;
-      margin-top: 32px;
-      font-size: 0.72rem;
-      color: #cbd5e1;
-    }
-
-    .panel-footer a {
-      color: #cbd5e1;
-      text-decoration: none;
-      margin: 0 6px;
-      transition: color 0.2s ease;
-    }
-
-    .panel-footer a:hover {
-      color: #38bdf8;
-    }
-
-    @media (max-width: 760px) {
-      .login-card {
-        grid-template-columns: 1fr;
-        max-width: 440px;
-      }
-      .login-visual {
-        min-height: 170px;
-        padding: 24px;
-      }
-      .login-panel {
-        padding: 32px 28px 24px;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="CSS/login.css" />
 </head>
 <body>
 
@@ -287,7 +35,7 @@
               type="text"
               id="username"
               name="username"
-              placeholder="Enter username or email"
+              placeholder="Enter username (e.g. admin) or email"
               autocomplete="username"
               required
             />
@@ -317,7 +65,7 @@
 
           <div class="divider">or</div>
 
-          <button type="button" class="btn-cyan" id="googleBtn">Sign In With Google</button>
+          <button type="button" class="btn-cyan" id="registerBtn">Register</button>
         </form>
       </div>
 
@@ -360,7 +108,6 @@
         return;
       }
 
-      // Save simple session info for dashboard / navbar use
       const isAdmin = userVal.toLowerCase() === 'admin' || userVal.toLowerCase() === 'admin@umt.edu.my';
       const storage = keepLoggedIn.checked ? localStorage : sessionStorage;
       storage.setItem('ww_user', userVal);
@@ -379,14 +126,8 @@
       }
     });
 
-    // Optional Google button placeholder
-    document.getElementById('googleBtn').addEventListener('click', () => {
-      sessionStorage.setItem('ww_user', 'Google User');
-      sessionStorage.setItem('ww_role', 'user');
-      showMsg('Signed in with Google. Redirecting to index.html...', 'success');
-      setTimeout(() => {
-        window.location.href = 'index.html';
-      }, 700);
+    document.getElementById('registerBtn').addEventListener('click', () => {
+      window.location.href = 'register.html';
     });
 
     document.getElementById('forgotLink').addEventListener('click', (e) => {

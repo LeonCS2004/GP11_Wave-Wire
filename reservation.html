@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reservation | Wave &amp; Wire - UMT Maritime Tech &amp; Music Festival</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="CSS/style.css" />
+
+  <style>
+    .hero-font {
+      font-family: 'Montserrat', 'Arial Black', sans-serif;
+    }
+    .hero-font h1 {
+      font-family: 'Montserrat', 'Arial Black', sans-serif;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+    }
+    .hero-font .hero-sub {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .hero-font .badge {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    /* Reservation Form Layout */
+    .reservation-card {
+      max-width: 780px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 2.5rem;
+      box-shadow: 0 14px 35px rgba(15, 23, 42, 0.08);
+      color: #0f172a;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem 0.95rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: #0f172a;
+      background: #f8fafc;
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #0284c7;
+      background: #ffffff;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      font-size: 0.84rem;
+      color: #475569;
+      margin-top: 0.25rem;
+    }
+
+    .checkbox-row input {
+      margin-top: 0.2rem;
+      accent-color: #0284c7;
+      cursor: pointer;
+    }
+
+    .form-msg {
+      display: none;
+      padding: 0.95rem 1.15rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      margin-bottom: 1.25rem;
+      line-height: 1.5;
+    }
+
+    .form-msg.error {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+
+    .form-msg.success {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      color: #0c4a6e;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    @media (max-width: 640px) {
+      .reservation-card {
+        padding: 1.5rem;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== HEADER & PILL NAVIGATION ========== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-text">WAVE &amp; WIRE</span>
+      </a>
+
+      <nav class="nav-pill" aria-label="Primary Navigation">
+        <button type="button" class="nav-link" data-href="index.html">Home</button>
+        <button type="button" class="nav-link" data-href="about.html">About</button>
+        <button type="button" class="nav-link" data-href="tech.html">Tech</button>
+        <button type="button" class="nav-link" data-href="music.html">Lineup</button>
+        <button type="button" class="nav-link" data-href="schedule.html">Schedule</button>
+        <button type="button" class="nav-link" data-href="gallery.html">Gallery</button>
+      </nav>
+
+      <div class="header-actions">
+        <a href="register.html" class="btn-tickets">Get Tickets</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">&#9776;</button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="tech.html" class="nav-link">Tech Showcase</a>
+      <a href="music.html" class="nav-link">Music Lineup</a>
+      <a href="schedule.html" class="nav-link">Schedule</a>
+      <a href="gallery.html" class="nav-link">Media Gallery</a>
+      <a href="reservation.html" class="nav-link active">Reservation</a>
+      <a href="register.html" class="nav-link">Register &amp; Tickets</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== HERO BANNER ========== -->
+    <section class="page-banner hero-font" style="padding: 4.5rem 0;">
+      <div class="container">
+        <span class="badge">25–26 DECEMBER 2026 &bull; FSKM &amp; PANTAI UMT, KUALA TERENGGANU</span>
+        <h1 style="font-size: clamp(2.5rem, 6vw, 4.1rem); margin-bottom: 0.65rem;">RESERVATION</h1>
+        <p class="hero-sub" style="font-size: clamp(1rem, 2vw, 1.25rem); color: #ffffff; margin-bottom: 0.6rem;">
+          BOOK TECH DEMO SLOTS, WORKSHOPS &amp; STAGE SEATING
+        </p>
+        <p class="hero-sub" style="font-size: clamp(0.85rem, 1.5vw, 1.05rem); color: #cbd5e1;">
+          HOME &raquo; RESERVATION
+        </p>
+      </div>
+    </section>
+
+    <!-- ========== RESERVATION FORM SECTION ========== -->
+    <section class="light-section">
+      <div class="container">
+        <h2 class="section-title">Reserve Your Experience</h2>
+        <p class="section-subtitle">Secure your preferred time slot for live ASV trials, IoT workshops, or campus shuttle seats.</p>
+
+        <div class="reservation-card">
+          <div id="reservationMsg" class="form-msg" role="alert" aria-live="polite"></div>
+
+          <form id="reservationForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="resName">Full Name *</label>
+                <input type="text" id="resName" name="resName" placeholder="e.g. Suci Harun" required />
+              </div>
+
+              <div class="form-group">
+                <label for="resEmail">Email Address *</label>
+                <input type="email" id="resEmail" name="resEmail" placeholder="name@umt.edu.my" required />
+              </div>
+
+              <div class="form-group">
+                <label for="resPhone">Phone Number *</label>
+                <input type="tel" id="resPhone" name="resPhone" placeholder="+60 12-345 6789" required />
+              </div>
+
+              <div class="form-group">
+                <label for="resGuests">Number of Guests *</label>
+                <input type="number" id="resGuests" name="resGuests" min="1" max="10" value="1" required />
+              </div>
+
+              <div class="form-group">
+                <label for="resZone">Session / Zone *</label>
+                <select id="resZone" name="resZone" required>
+                  <option value="">-- Select a Session --</option>
+                  <option value="Zone A: ASV Test Basin Sea Trials">Zone A: ASV Test Basin Sea Trials</option>
+                  <option value="Zone B: Coastal IoT Lab Workshop">Zone B: Coastal IoT Lab Workshop</option>
+                  <option value="Zone C: Sensor-Reactive Stage Demo">Zone C: Sensor-Reactive Stage Demo</option>
+                  <option value="Main Stage: Front-Row Viewing Zone">Main Stage: Front-Row Viewing Zone</option>
+                  <option value="Campus Shuttle Seat (UMT - Pantai UMT)">Campus Shuttle Seat (UMT - Pantai UMT)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="resDate">Festival Date *</label>
+                <select id="resDate" name="resDate" required>
+                  <option value="">-- Select a Date --</option>
+                  <option value="25 December 2026 (Day 1)">25 December 2026 (Day 1)</option>
+                  <option value="26 December 2026 (Day 2)">26 December 2026 (Day 2)</option>
+                </select>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="resTime">Preferred Time Slot *</label>
+                <select id="resTime" name="resTime" required>
+                  <option value="">-- Select Time Slot --</option>
+                  <option value="10:00 AM - 12:00 PM">10:00 AM - 12:00 PM (Morning Session)</option>
+                  <option value="2:00 PM - 4:00 PM">2:00 PM - 4:00 PM (Afternoon Session)</option>
+                  <option value="5:00 PM - 7:00 PM">5:00 PM - 7:00 PM (Sunset Session)</option>
+                  <option value="8:30 PM - 11:00 PM">8:30 PM - 11:00 PM (Evening Music Session)</option>
+                </select>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="resNotes">Special Requests (Optional)</label>
+                <textarea id="resNotes" name="resNotes" rows="3" placeholder="Accessibility needs, equipment notes, or group name..."></textarea>
+              </div>
+
+              <div class="form-group full-width">
+                <label class="checkbox-row">
+                  <input type="checkbox" id="resTerms" name="resTerms" required />
+                  <span>I agree to the Wave &amp; Wire reservation terms and understand my slot will be held for 15 minutes past the scheduled start time.</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Confirm Reservation</button>
+              <button type="reset" class="btn-outline-dark" id="resetResBtn">Clear Form</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== QUICK INFO (Matches .navy-section + .social-card) ========== -->
+    <section class="navy-section">
+      <div class="container">
+        <h2 class="section-title light">Reservation Guidelines</h2>
+        <p class="section-subtitle light">A few quick details before you arrive at FSKM and Pantai UMT.</p>
+
+        <div class="grid-3">
+          <div class="social-card">
+            <div class="social-head">
+              <strong>Arrival Window</strong>
+              <span>15 Min Early</span>
+            </div>
+            <p>Please check in at the session counter 15 minutes before your booked time slot with your reservation code.</p>
+          </div>
+
+          <div class="social-card">
+            <div class="social-head">
+              <strong>Group Bookings</strong>
+              <span>Up to 10</span>
+            </div>
+            <p>Bringing classmates or a club? Reserve up to 10 spots per form submission for workshops and shuttle rides.</p>
+          </div>
+
+          <div class="social-card">
+            <div class="social-head">
+              <strong>Need Changes?</strong>
+              <span>Support</span>
+            </div>
+            <p>Email <strong>waveandwire@umt.edu.my</strong> with your reservation code to modify or cancel your slot.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>Contact Us</h3>
+        <p class="muted" style="margin-top: 0.4rem;">
+          Faculty of Computer Science and Mathematics (FSKM), Universiti Malaysia Terengganu, 21030 Kuala Nerus, Terengganu.
+        </p>
+        <p class="muted" style="margin-top: 0.4rem;">
+          <strong>Email:</strong> waveandwire@umt.edu.my &bull; <strong>Phone:</strong> +609-668 4100
+        </p>
+      </div>
+
+      <div>
+        <h3>Festival Updates Newsletter</h3>
+        <p class="muted" style="margin-top: 0.4rem;">Subscribe for lineup drops, tech demo times, and campus shuttle alerts.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" id="newsletterEmail" placeholder="Enter your email address" required />
+          <button type="submit" class="btn-primary">Subscribe</button>
+        </form>
+        <p id="newsletterMsg" class="muted" style="margin-top: 0.4rem;"></p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      &copy; 2026 Wave &amp; Wire: UMT Maritime Tech &amp; Music Festival. All Rights Reserved.
+    </div>
+  </footer>
+
+  <!-- Link to your shared script -->
+  <script src="Java/script.js"></script>
+
+  <!-- Reservation form validation & confirmation script -->
+  <script>
+    // Pill button navigation (safe fallback if not already in Java/script.js)
+    document.querySelectorAll('[data-href]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        window.location.href = btn.dataset.href;
+      });
+    });
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    if (mobileMenuBtn && mobileNav) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileNav.classList.toggle('open');
+      });
+    }
+
+    // Reservation form handling
+    const reservationForm = document.getElementById('reservationForm');
+    const reservationMsg = document.getElementById('reservationMsg');
+
+    function showResMessage(html, type) {
+      reservationMsg.innerHTML = html;
+      reservationMsg.className = `form-msg ${type}`;
+      reservationMsg.style.display = 'block';
+      reservationMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    if (reservationForm) {
+      reservationForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById('resName').value.trim();
+        const email = document.getElementById('resEmail').value.trim();
+        const phone = document.getElementById('resPhone').value.trim();
+        const guests = document.getElementById('resGuests').value;
+        const zone = document.getElementById('resZone').value;
+        const date = document.getElementById('resDate').value;
+        const time = document.getElementById('resTime').value;
+        const terms = document.getElementById('resTerms').checked;
+
+        if (!name || !email || !phone || !zone || !date || !time) {
+          showResMessage('Please fill in all required (*) fields before confirming your reservation.', 'error');
+          return;
+        }
+
+        if (!terms) {
+          showResMessage('Please agree to the reservation terms and conditions to continue.', 'error');
+          return;
+        }
+
+        // Generate a simple reservation code
+        const refCode = 'WW-' + Math.floor(100000 + Math.random() * 900000);
+
+        // Save latest reservation in localStorage
+        const reservationData = { refCode, name, email, phone, guests, zone, date, time };
+        localStorage.setItem('ww_last_reservation', JSON.stringify(reservationData));
+
+        showResMessage(
+          `<strong>Reservation Confirmed!</strong> Reference Code: <strong>${refCode}</strong><br>` +
+          `Thank you, <strong>${name}</strong>. We reserved <strong>${guests}</strong> spot(s) for <strong>${zone}</strong> on <strong>${date}</strong> (${time}).`,
+          'success'
+        );
+
+        reservationForm.reset();
+      });
+
+      document.getElementById('resetResBtn').addEventListener('click', () => {
+        reservationMsg.style.display = 'none';
+      });
+    }
+
+    // Newsletter form feedback
+    const newsletterForm = document.getElementById('newsletterForm');
+    if (newsletterForm) {
+      newsletterForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('newsletterEmail').value;
+        document.getElementById('newsletterMsg').textContent = `Subscribed ${email} for Wave & Wire updates!`;
+        e.target.reset();
+      });
+    }
+  </script>
+
+</body>
+</html>
