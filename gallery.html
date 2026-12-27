@@ -217,7 +217,6 @@
 </head>
 <body>
 
-  <!-- ========== HEADER & PILL NAVIGATION ========== -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="logo">
@@ -251,7 +250,6 @@
   </header>
 
   <main>
-    <!-- ========== HERO BANNER ========== -->
     <section class="page-banner hero-font" style="padding: 4.5rem 0;">
       <div class="container">
         <span class="badge">8–9 JANUARY 2027 • FSKM & UMT BEACH</span>
@@ -265,7 +263,6 @@
       </div>
     </section>
 
-    <!-- ========== FEATURED GALLERY SLIDESHOW (WHITE BACKGROUND) ========== -->
     <section class="white-section">
       <div class="container">
         <h2 class="section-title" style="text-align: center; font-family: 'Montserrat', sans-serif; font-size: clamp(2rem, 4vw, 2.8rem); color: #0f172a; margin-bottom: 0.5rem;">
@@ -276,7 +273,6 @@
         </p>
 
         <div class="gallery-slideshow" id="gallerySlideshow" tabindex="0" aria-roledescription="carousel" aria-label="Festival Media Slideshow">
-          <!-- Slide 1 -->
           <div class="gallery-slide active">
             <img src="image/maritime.jpeg" alt="Daylight beachfront mainstage at Pantai UMT" onerror="this.style.display='none'" />
             <div class="gallery-slide-overlay">
@@ -287,7 +283,6 @@
             </div>
           </div>
 
-          <!-- Slide 2 -->
           <div class="gallery-slide">
             <img src="image/outdoor.jpeg" alt="Festival audio system speaker rig with LED waveform displays" onerror="this.style.display='none'" />
             <div class="gallery-slide-overlay">
@@ -298,7 +293,6 @@
             </div>
           </div>
 
-          <!-- Slide 3 -->
           <div class="gallery-slide">
             <img src="image/light.jpeg" alt="Sound-reactive DMX beam lighting at night on the mainstage" onerror="this.style.display='none'" />
             <div class="gallery-slide-overlay">
@@ -309,7 +303,6 @@
             </div>
           </div>
 
-          <!-- Slide 4 -->
           <div class="gallery-slide">
             <img src="image/dsp.jpg" alt="Real-time Digital Signal Processing audio software setup" onerror="this.style.display='none'" />
             <div class="gallery-slide-overlay">
@@ -320,11 +313,9 @@
             </div>
           </div>
 
-          <!-- Controls -->
           <button type="button" class="slide-arrow prev" id="galleryPrev" aria-label="Previous slide">❮</button>
           <button type="button" class="slide-arrow next" id="galleryNext" aria-label="Next slide">❯</button>
 
-          <!-- Indicators -->
           <div class="slide-dots" role="tablist" aria-label="Slide pagination">
             <button type="button" class="slide-dot active" data-slide="0" aria-label="Go to slide 1"></button>
             <button type="button" class="slide-dot" data-slide="1" aria-label="Go to slide 2"></button>
@@ -335,7 +326,6 @@
       </div>
     </section>
 
-    <!-- ========== PROMO & RECAP VIDEOS (WHITE BACKGROUND) ========== -->
     <section class="white-section" id="videos" style="padding-top: 1rem;">
       <div class="container">
         <h2 class="section-title">Promo & Recap Videos</h2>
@@ -396,7 +386,6 @@
       </div>
     </section>
 
-    <!-- ========== PAST CAMPUS & LAB HIGHLIGHTS (WHITE BACKGROUND) ========== -->
     <section class="white-section" id="highlights" style="padding-top: 1rem;">
       <div class="container">
         <h2 class="section-title">Past Campus & Lab Highlights</h2>
@@ -473,7 +462,6 @@
       </div>
     </section>
 
-    <!-- ========== SOCIAL HASHTAG FEED (DARK NAVY BACKGROUND) ========== -->
     <section class="navy-section">
       <div class="container">
         <h2 class="section-title light">Social Hashtag Feed</h2>
@@ -508,7 +496,6 @@
     </section>
   </main>
 
-  <!-- ========== VIDEO PREVIEW MODAL ========== -->
   <div class="modal-backdrop" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-box">
       <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close Modal">×</button>
@@ -525,7 +512,6 @@
     </div>
   </div>
 
-  <!-- ========== FOOTER ========== -->
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
@@ -555,14 +541,12 @@
   </footer>
 
   <script>
-    // Pill button navigation
     document.querySelectorAll('[data-href]').forEach((btn) => {
       btn.addEventListener('click', () => {
         window.location.href = btn.dataset.href;
       });
     });
 
-    // Mobile menu toggle
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileNav = document.getElementById('mobileNav');
     if (mobileMenuBtn && mobileNav) {
@@ -571,7 +555,6 @@
       });
     }
 
-    // Gallery Slideshow Logic (matching tech.html)
     const slideshow = document.getElementById('gallerySlideshow');
     const slides = slideshow.querySelectorAll('.gallery-slide');
     const dots = slideshow.querySelectorAll('.slide-dot');
@@ -617,11 +600,9 @@
       });
     });
 
-    // Pause on hover
     slideshow.addEventListener('mouseenter', stopAutoPlay);
     slideshow.addEventListener('mouseleave', startAutoPlay);
 
-    // Keyboard navigation when focused inside slideshow
     slideshow.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft') showSlide(currentSlide - 1);
       if (e.key === 'ArrowRight') showSlide(currentSlide + 1);
@@ -629,7 +610,6 @@
 
     startAutoPlay();
 
-    // Past Campus & Lab Highlights Filter
     const filterBtns = document.querySelectorAll('.filter-btn');
     const highlightItems = document.querySelectorAll('.highlight-item');
 
@@ -649,7 +629,6 @@
       });
     });
 
-    // Video Preview Modal
     const videoModal = document.getElementById('videoModal');
     const modalTag = document.getElementById('modalTag');
     const modalTitle = document.getElementById('modalTitle');

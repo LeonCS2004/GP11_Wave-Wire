@@ -32,7 +32,6 @@
       letter-spacing: 0.08em;
     }
 
-    /* 3-Column Visual Feature Grid (inspired by your reference image) */
     .feature-card-item {
       text-align: center;
     }
@@ -97,7 +96,6 @@
 </head>
 <body>
 
-  <!-- ========== HEADER & PILL NAVIGATION (Same as index.html & about.html) ========== -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="logo">
@@ -131,7 +129,6 @@
   </header>
 
   <main>
-    <!-- ========== HERO BANNER (Same visual as index.html & about.html) ========== -->
     <section class="page-banner hero-font" style="padding: 4.5rem 0;">
       <div class="container">
         <span class="badge">25–26 DECEMBER 2026 &bull; PANTAI UMT, KUALA TERENGGANU</span>
@@ -145,7 +142,6 @@
       </div>
     </section>
 
-    <!-- ========== UNIQUE FEATURES / FESTIVAL STAGES (Dark 3-Column Pill-Button Showcase) ========== -->
     <section class="navy-section">
       <div class="container">
         <h2 class="section-title light" style="text-align: center; font-family: 'Montserrat', sans-serif; font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 0.5rem;">
@@ -156,7 +152,6 @@
         </p>
 
         <div class="grid-3">
-          <!-- Card 1 -->
           <div class="feature-card-item">
             <div class="feature-img-box">
               <img src="image/Maritime.jpeg" alt="Maritime-Themed Stage Designs" />
@@ -166,7 +161,6 @@
             <p class="feature-card-sub">Open-air beachfront production synced with LED ocean visuals.</p>
           </div>
 
-          <!-- Card 2 -->
           <div class="feature-card-item">
             <div class="feature-img-box">
               <img src="image/dj.jpeg" alt="Diverse Lineup of Global & Local DJs" />
@@ -176,7 +170,6 @@
             <p class="feature-card-sub">Indie bands, electronic DJs, and Terengganu gamelan-synth fusion.</p>
           </div>
 
-          <!-- Card 3 -->
           <div class="feature-card-item">
             <div class="feature-img-box">
               <img src="image/light.jpeg" alt="Interactive & Immersive Experience" />
@@ -189,7 +182,6 @@
       </div>
     </section>
 
-    <!-- ========== FEATURED ARTISTS (Uses .light-section + .grid-3 + .card from style.css) ========== -->
     <section class="light-section" id="artists-grid">
       <div class="container">
         <h2 class="section-title">Headliners &amp; Performers</h2>
@@ -233,7 +225,6 @@
     </section>
   </main>
 
-  <!-- ========== FOOTER (Exact match to index.html & about.html) ========== -->
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
@@ -263,14 +254,12 @@
   </footer>
 
   <script>
-    // Pill button navigation
     document.querySelectorAll('[data-href]').forEach((btn) => {
       btn.addEventListener('click', () => {
         window.location.href = btn.dataset.href;
       });
     });
 
-    // Mobile menu toggle
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileNav = document.getElementById('mobileNav');
     if (mobileMenuBtn && mobileNav) {
@@ -279,7 +268,6 @@
       });
     }
 
-    // Newsletter form feedback
     document.getElementById('newsletterForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const email = document.getElementById('newsletterEmail').value;

@@ -11,7 +11,6 @@
 </head>
 <body>
 
-  <!-- ========== SIDEBAR ========== -->
   <aside class="sidebar">
     <div>
       <div class="brand">
@@ -55,7 +54,6 @@
     </div>
   </aside>
 
-  <!-- ========== MAIN DASHBOARD ========== -->
   <main class="main">
     <div class="topbar">
       <h1>Festival Operations Dashboard</h1>
@@ -63,9 +61,7 @@
     </div>
 
     <div class="dash-layout">
-      <!-- LEFT COLUMN -->
       <div class="left-col">
-        <!-- Top KPI Row -->
         <div class="kpi-row">
           <div class="kpi-card pink">
             <div class="kpi-label">Avg Gate Check-In</div>
@@ -95,7 +91,6 @@
           </div>
         </div>
 
-        <!-- Dual Line Chart Card -->
         <div class="card">
           <div class="card-head">
             <h3>Passes Issued vs Gate Check-Ins</h3>
@@ -111,13 +106,10 @@
               <line x1="20" y1="106" x2="620" y2="106" />
               <line x1="20" y1="144" x2="620" y2="144" />
             </g>
-            <!-- Solid Cyan Line -->
             <path d="M20 138 C85 95, 115 110, 175 118 C240 126, 280 78, 345 64 C405 52, 440 105, 505 88 C565 72, 595 82, 620 58"
                   fill="none" stroke="#67e8f9" stroke-width="2.5" stroke-linecap="round" />
-            <!-- Dashed Pink Line -->
             <path d="M20 142 C85 115, 115 125, 175 128 C240 132, 280 96, 345 84 C405 74, 440 116, 505 104 C565 92, 595 98, 620 76"
                   fill="none" stroke="#e879f9" stroke-width="2" stroke-dasharray="4 4" />
-            <!-- Peak Highlight -->
             <circle cx="345" cy="64" r="5" fill="#67e8f9" />
             <rect x="285" y="34" width="66" height="22" rx="6" fill="url(#peakGrad)" />
             <text x="318" y="49" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">Max = 680</text>
@@ -138,7 +130,6 @@
           </svg>
         </div>
 
-        <!-- Two Donut Charts Row -->
         <div class="donut-row">
           <div class="card">
             <div class="card-head">
@@ -182,9 +173,7 @@
         </div>
       </div>
 
-      <!-- RIGHT COLUMN -->
       <div class="right-col">
-        <!-- Area Spline Card -->
         <div class="card">
           <div class="card-head">
             <h3>ASV &amp; Sensor Uptime</h3>
@@ -209,7 +198,6 @@
           </a>
         </div>
 
-        <!-- Bar Chart Card -->
         <div class="card bar-card">
           <div class="card-head">
             <h3>Number of Passes / Week Day</h3>
@@ -246,16 +234,13 @@
   </main>
 
   <script>
-    // Display signed-in admin username from login.html
     const storedUser = localStorage.getItem('ww_user') || sessionStorage.getItem('ww_user') || 'admin';
     document.getElementById('adminName').textContent = storedUser;
 
-    // Mock report download feedback
     document.getElementById('downloadReportBtn').addEventListener('click', () => {
       alert('Wave & Wire festival report exported (wave-and-wire-report-2026.csv).');
     });
 
-    // Clear session on logout
     document.getElementById('logoutBtn').addEventListener('click', () => {
       localStorage.removeItem('ww_user');
       localStorage.removeItem('ww_role');

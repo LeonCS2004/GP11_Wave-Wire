@@ -40,7 +40,6 @@
       letter-spacing: 0.08em;
     }
 
-    /* ========== TECH SLIDESHOW (on white background) ========== */
     .tech-slideshow {
       position: relative;
       max-width: 980px;
@@ -143,7 +142,6 @@
       transform: translateY(-2px);
     }
 
-    /* Arrows */
     .slide-arrow {
       position: absolute;
       top: 50%;
@@ -172,7 +170,6 @@
     .slide-arrow.prev { left: 16px; }
     .slide-arrow.next { right: 16px; }
 
-    /* Dots */
     .slide-dots {
       position: absolute;
       bottom: 16px;
@@ -217,7 +214,6 @@
 </head>
 <body>
 
-  <!-- ========== HEADER & PILL NAVIGATION ========== -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="logo">
@@ -251,7 +247,6 @@
   </header>
 
   <main>
-    <!-- ========== HERO BANNER ========== -->
     <section class="page-banner hero-font" style="padding: 4.5rem 0;">
       <div class="container">
         <span class="badge">25–26 DECEMBER 2026 &bull; FSKM COASTAL TEST BASIN, UMT</span>
@@ -265,7 +260,6 @@
       </div>
     </section>
 
-    <!-- ========== FEATURED TECHNOLOGIES SLIDESHOW (WHITE BACKGROUND) ========== -->
     <section class="white-section">
       <div class="container">
         <h2 class="section-title" style="text-align: center; font-family: 'Montserrat', sans-serif; font-size: clamp(2rem, 4vw, 2.8rem); color: #0f172a; margin-bottom: 0.5rem;">
@@ -276,7 +270,6 @@
         </p>
 
         <div class="tech-slideshow" id="techSlideshow" aria-roledescription="carousel" aria-label="Featured Technologies Slideshow">
-          <!-- Slide 1 -->
           <div class="tech-slide active">
 <<<<<<< HEAD
             <img src="image/dsp.jpg" alt="Real-Time Digital Signal Processing" />
@@ -291,7 +284,6 @@
             </div>
           </div>
 
-          <!-- Slide 2 -->
           <div class="tech-slide">
 <<<<<<< HEAD
             <img src="image/audio.jpg" alt="Auto-Mixing and Spatial Audio" />
@@ -306,7 +298,6 @@
             </div>
           </div>
 
-          <!-- Slide 3 -->
           <div class="tech-slide">
 <<<<<<< HEAD
             <img src="image/ip.jpg" alt="Audio-over-IP and Stage Networking" />
@@ -321,11 +312,10 @@
             </div>
           </div>
 
-          <!-- Controls -->
+
           <button type="button" class="slide-arrow prev" id="techPrev" aria-label="Previous slide">&#10094;</button>
           <button type="button" class="slide-arrow next" id="techNext" aria-label="Next slide">&#10095;</button>
 
-          <!-- Indicators -->
           <div class="slide-dots" role="tablist" aria-label="Slide pagination">
             <button type="button" class="slide-dot active" data-slide="0" aria-label="Go to slide 1"></button>
             <button type="button" class="slide-dot" data-slide="1" aria-label="Go to slide 2"></button>
@@ -335,7 +325,7 @@
       </div>
     </section>
 
-    <!-- ========== INNOVATION TRACKS & DEMOS (WHITE BACKGROUND) ========== -->
+
     <section class="white-section" id="tech-details" style="padding-top: 1rem;">
       <div class="container">
         <h2 class="section-title">Live Demonstration Zones</h2>
@@ -378,7 +368,6 @@
       </div>
     </section>
 
-    <!-- ========== CORE ENGINEERING STACK (ORIGINAL DARK NAVY BACKGROUND) ========== -->
     <section class="navy-section">
       <div class="container">
         <h2 class="section-title light">Core Engineering Stack</h2>
@@ -413,7 +402,6 @@
     </section>
   </main>
 
-  <!-- ========== FOOTER ========== -->
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
@@ -443,14 +431,13 @@
   </footer>
 
   <script>
-    // Pill button navigation
+
     document.querySelectorAll('[data-href]').forEach((btn) => {
       btn.addEventListener('click', () => {
         window.location.href = btn.dataset.href;
       });
     });
 
-    // Mobile menu toggle
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileNav = document.getElementById('mobileNav');
     if (mobileMenuBtn && mobileNav) {
@@ -459,7 +446,6 @@
       });
     }
 
-    // Tech Slideshow Logic
     const slideshow = document.getElementById('techSlideshow');
     const slides = slideshow.querySelectorAll('.tech-slide');
     const dots = slideshow.querySelectorAll('.slide-dot');
@@ -505,11 +491,11 @@
       });
     });
 
-    // Pause on hover
+
     slideshow.addEventListener('mouseenter', stopAutoPlay);
     slideshow.addEventListener('mouseleave', startAutoPlay);
 
-    // Keyboard navigation when focused inside slideshow
+
     slideshow.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft') showSlide(currentSlide - 1);
       if (e.key === 'ArrowRight') showSlide(currentSlide + 1);
@@ -517,7 +503,6 @@
 
     startAutoPlay();
 
-    // Newsletter form feedback
     document.getElementById('newsletterForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const email = document.getElementById('newsletterEmail').value;
